@@ -57,6 +57,8 @@ jobs:
       actions: read
       contents: read
       id-token: write
+      # bun-ci.yml declares packages: read, so every caller must grant it.
+      packages: read
       pull-requests: read
     uses: victor-software-house/actions/.github/workflows/bun-ci.yml@27b77611aec03e547c2bc1582faa5df2c07ebcd9 # main, 2026-12-05
     with:
