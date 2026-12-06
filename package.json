@@ -24,6 +24,7 @@
 	"files": [
 		"dist",
 		"wasm/ghostty-vt.wasm",
+		"wasm/ghostty-vt.wasm.d.mts",
 		"wasm/ghostty-vt.wasm.minisig",
 		"LICENSE",
 		"THIRD-PARTY-NOTICES.md"
@@ -35,8 +36,10 @@
 			"types": "./dist/index.d.mts",
 			"default": "./dist/index.mjs"
 		},
-		"./ghostty-vt.wasm": "./wasm/ghostty-vt.wasm",
-		"./wasm": "./wasm/ghostty-vt.wasm",
+		"./ghostty-vt.wasm": {
+			"types": "./wasm/ghostty-vt.wasm.d.mts",
+			"default": "./wasm/ghostty-vt.wasm"
+		},
 		"./package.json": "./package.json"
 	},
 	"publishConfig": {
