@@ -1,0 +1,67 @@
+{
+	"name": "@victor-software-house/ghostty-wasm",
+	"version": "0.0.0",
+	"description": "Official signed libghostty-vt WebAssembly binary and TypeScript ABI bindings",
+	"keywords": [
+		"ansi",
+		"ghostty",
+		"libghostty",
+		"libghostty-vt",
+		"terminal",
+		"vt",
+		"wasm",
+		"webassembly"
+	],
+	"homepage": "https://github.com/victor-software-house/ghostty-wasm#readme",
+	"bugs": {
+		"url": "https://github.com/victor-software-house/ghostty-wasm/issues"
+	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/victor-software-house/ghostty-wasm.git"
+	},
+	"files": [
+		"dist",
+		"wasm/ghostty-vt.wasm",
+		"wasm/ghostty-vt.wasm.minisig",
+		"LICENSE",
+		"THIRD-PARTY-NOTICES.md"
+	],
+	"type": "module",
+	"sideEffects": false,
+	"exports": {
+		".": {
+			"types": "./dist/index.d.mts",
+			"default": "./dist/index.mjs"
+		},
+		"./ghostty-vt.wasm": "./wasm/ghostty-vt.wasm",
+		"./wasm": "./wasm/ghostty-vt.wasm",
+		"./package.json": "./package.json"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"devDependencies": {
+		"@arethetypeswrong/cli": "0.18.5",
+		"@cloudflare/oxlint-config": "0.2.0",
+		"@limegrass/eslint-plugin-import-alias": "1.6.1",
+		"@types/bun": "1.4.5",
+		"knip": "6.41.0",
+		"oxfmt": "0.81.0",
+		"oxlint": "1.96.0",
+		"publint": "0.3.25",
+		"tsdown": "0.23.8",
+		"tsrs": "7.1.0-beta.tsrs9",
+		"typescript": "7.0.2"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "bun",
+			"version": ">=1.4.5 <2.0.0"
+		}
+	},
+	"engines": {
+		"node": ">=26"
+	}
+}

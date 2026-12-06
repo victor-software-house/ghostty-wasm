@@ -1,0 +1,13 @@
+release_workflow = "release.yml"
+
+[publish]
+before = ["mise", "run", "build"]
+
+[[packages]]
+name = "@victor-software-house/ghostty-wasm"
+path = "package.json"
+
+[packages.publish]
+access = "public"
+auth = "oidc"
+provenance = true
