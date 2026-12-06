@@ -7,6 +7,7 @@ export {
 	CELL_WIDE_WIDE,
 	GHOSTTY_SUCCESS,
 	GHOSTTY_VT_SHA256,
+	GHOSTTY_VT_SMALL_SHA256,
 	GHOSTTY_VT_VERSION,
 	RS_CELL_BG_COLOR,
 	RS_CELL_FG_COLOR,
@@ -47,5 +48,6 @@ export {
 	extractGhosttyVtExports,
 	loadGhosttyVt,
 	parseHexRgb,
+	smallWasmUrl,
 	wasmUrl,
 } from '@/loader';

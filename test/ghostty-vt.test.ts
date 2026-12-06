@@ -3,6 +3,7 @@ import { CryptoHasher } from 'bun';
 import {
 	GHOSTTY_SUCCESS,
 	GHOSTTY_VT_SHA256,
+	GHOSTTY_VT_SMALL_SHA256,
 	GHOSTTY_VT_VERSION,
 	RS_CELL_FG_COLOR,
 	RS_CELL_GRAPHEMES_UTF8,
@@ -11,14 +12,23 @@ import {
 	RS_DIRTY_FALSE,
 	RS_ROW_CELLS,
 } from '@/abi';
-import { allocOpaqueHandle, loadGhosttyVt, parseHexRgb, wasmUrl } from '@/loader';
+import { allocOpaqueHandle, loadGhosttyVt, parseHexRgb, smallWasmUrl, wasmUrl } from '@/loader';
 
 describe('@victor-software-house/ghostty-wasm', () => {
-	test('bundled wasm matches verified SHA-256 digest', async () => {
-		const bytes = await Bun.file(wasmUrl).bytes();
-		const digest = new CryptoHasher('sha256').update(bytes).digest('hex');
+	test('bundled full and small wasm match verified SHA-256 digests', async () => {
+		const fullBytes = await Bun.file(wasmUrl).bytes();
+		const fullDigest = new CryptoHasher('sha256').update(fullBytes).digest('hex');
+		const smallBytes = await Bun.file(smallWasmUrl).bytes();
+		const smallDigest = new CryptoHasher('sha256').update(smallBytes).digest('hex');
 		expect(GHOSTTY_VT_VERSION).toBe('1.0.2');
-		expect(digest).toBe(GHOSTTY_VT_SHA256);
+		expect(fullDigest).toBe(GHOSTTY_VT_SHA256);
+		expect(smallDigest).toBe(GHOSTTY_VT_SMALL_SHA256);
+	});
+
+	test('instantiates small variant cleanly', async () => {
+		const api = await loadGhosttyVt(smallWasmUrl);
+		const term = allocOpaqueHandle(api, (slot) => api.ghostty_terminal_new(0, slot, 80, 24));
+		api.ghostty_terminal_free(term);
 	});
 
 	test('instantiates libghostty-vt and renders ANSI SGR cells', async () => {

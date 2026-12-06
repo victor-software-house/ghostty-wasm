@@ -2,10 +2,12 @@
 
 ## libghostty-vt (Ghostty)
 
-- Source: [ghostty-vt-1.0.2-small.wasm](https://release.files.ghostty.org/libghostty-vt/1.0.2/ghostty-vt-1.0.2-small.wasm)
-- Detached signature: [ghostty-vt-1.0.2-small.wasm.minisig](https://release.files.ghostty.org/libghostty-vt/1.0.2/ghostty-vt-1.0.2-small.wasm.minisig)
-- SHA-256: `db63f0ed3525b5b562bdc80158bdca2bbdc1e978f8db5baf28d0db56b3fbdc2a`
-- Bundled path: `wasm/ghostty-vt.wasm`
+- Full build: [ghostty-vt-1.0.2.wasm](https://release.files.ghostty.org/libghostty-vt/1.0.2/ghostty-vt-1.0.2.wasm) at `wasm/ghostty-vt.wasm`.
+- Full SHA-256: `96b619798ad941835cb29326182a46fd68a0aa948ee13c1b16e9bae9d1c84031`.
+- Full signature: [ghostty-vt-1.0.2.wasm.minisig](https://release.files.ghostty.org/libghostty-vt/1.0.2/ghostty-vt-1.0.2.wasm.minisig).
+- Small build: [ghostty-vt-1.0.2-small.wasm](https://release.files.ghostty.org/libghostty-vt/1.0.2/ghostty-vt-1.0.2-small.wasm) at `wasm/ghostty-vt-small.wasm`.
+- Small SHA-256: `db63f0ed3525b5b562bdc80158bdca2bbdc1e978f8db5baf28d0db56b3fbdc2a`.
+- Small signature: [ghostty-vt-1.0.2-small.wasm.minisig](https://release.files.ghostty.org/libghostty-vt/1.0.2/ghostty-vt-1.0.2-small.wasm.minisig).
 
 ```text
 MIT License
