@@ -1,0 +1,5 @@
+# Loaded inside git hooks, which set MISE_ENV=dev,hooks. A hook must not run
+# bun install. It checks the tree as it is, so a stale node_modules fails the
+# hook instead of being repaired behind the commit.
+[deps]
+disable = ["bun"]

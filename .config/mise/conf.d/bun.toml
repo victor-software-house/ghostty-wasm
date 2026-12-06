@@ -1,0 +1,52 @@
+[tasks.deps]
+description = "No production import outside dependencies"
+run = "knip --strict --include dependencies,unlisted"
+
+[tasks.format]
+description = "Format every file"
+run = "oxfmt"
+
+[tasks."format:check"]
+description = "Check formatting without writing"
+run = "oxfmt --check"
+
+[tasks."format:staged"]
+description = "Format the given files"
+run = "oxfmt --no-error-on-unmatched-pattern"
+
+[tasks.lint]
+description = "Lint every file"
+run = "oxlint --type-aware --type-check"
+
+[tasks."lint:fix"]
+description = "Lint every file and apply safe fixes"
+run = "oxlint --fix --type-aware --type-check"
+
+[tasks."lint:staged"]
+description = "Lint the given files and apply safe fixes"
+run = "oxlint --fix --no-error-on-unmatched-pattern"
+
+[tasks.test]
+description = "Run the tests with bun test"
+run = "bun test"
+
+[tasks.typecheck]
+description = "Type-check with bun check"
+run = "bun check"
+
+[tasks.build]
+description = "Build dist/ with tsdown"
+run = "tsdown"
+
+[tasks."pack:check"]
+description = "Check the package's exports and types as published"
+depends = ["build"]
+run = [
+  "publint",
+  "rm -rf .pack",
+  'attw "$(bun pm pack --quiet --destination .pack)" --profile esm-only',
+]
+
+[tasks."release:check"]
+description = "verctl reads the release config and every pending fragment"
+run = ["ver status", "ver check"]

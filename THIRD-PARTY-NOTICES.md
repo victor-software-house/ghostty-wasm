@@ -2,8 +2,8 @@
 
 ## libghostty-vt (Ghostty)
 
-- Source: <https://release.files.ghostty.org/libghostty-vt/1.0.2/ghostty-vt-1.0.2-small.wasm>
-- Detached signature: <https://release.files.ghostty.org/libghostty-vt/1.0.2/ghostty-vt-1.0.2-small.wasm.minisig>
+- Source: [ghostty-vt-1.0.2-small.wasm](https://release.files.ghostty.org/libghostty-vt/1.0.2/ghostty-vt-1.0.2-small.wasm)
+- Detached signature: [ghostty-vt-1.0.2-small.wasm.minisig](https://release.files.ghostty.org/libghostty-vt/1.0.2/ghostty-vt-1.0.2-small.wasm.minisig)
 - SHA-256: `db63f0ed3525b5b562bdc80158bdca2bbdc1e978f8db5baf28d0db56b3fbdc2a`
 - Bundled path: `wasm/ghostty-vt.wasm`
 

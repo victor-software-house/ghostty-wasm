@@ -1,0 +1,15 @@
+# Loaded when MISE_ENV contains `dev` (local default via .miserc.toml). CI never
+# loads it, so local-only tools and the git hooks live here. Their tasks are in
+# mise-tasks/.
+
+[tools]
+lefthook = "2.2.2"
+"github:crate-ci/committed" = "1.1.12"
+gitleaks = "8.30.1"
+
+# Installs the git hooks and the dependencies after every `mise install`, even
+# when every tool is already present. The hooks never install dependencies
+# (mise.hooks.toml), so a fresh clone needs node_modules before its first
+# commit. CI never loads this file, so runners never get the hooks.
+[hooks]
+postinstall = ["lefthook install", "bun install --frozen-lockfile"]
