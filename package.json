@@ -26,6 +26,9 @@
 		"wasm/ghostty-vt.wasm",
 		"wasm/ghostty-vt.wasm.d.mts",
 		"wasm/ghostty-vt.wasm.minisig",
+		"wasm/ghostty-vt-small.wasm",
+		"wasm/ghostty-vt-small.wasm.d.mts",
+		"wasm/ghostty-vt-small.wasm.minisig",
 		"LICENSE",
 		"THIRD-PARTY-NOTICES.md"
 	],
@@ -39,6 +42,10 @@
 		"./ghostty-vt.wasm": {
 			"types": "./wasm/ghostty-vt.wasm.d.mts",
 			"default": "./wasm/ghostty-vt.wasm"
+		},
+		"./ghostty-vt-small.wasm": {
+			"types": "./wasm/ghostty-vt-small.wasm.d.mts",
+			"default": "./wasm/ghostty-vt-small.wasm"
 		},
 		"./package.json": "./package.json"
 	},

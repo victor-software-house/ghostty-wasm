@@ -1,8 +1,11 @@
 import type { LibGhosttyVtExports, RgbColor } from '@/abi';
 import { GHOSTTY_SUCCESS } from '@/abi';
 
-/** URL pointing to the bundled `ghostty-vt.wasm` binary relative to this module. */
+/** URL pointing to the default `ReleaseFast` `ghostty-vt.wasm` binary relative to this module. */
 export const wasmUrl: URL = new URL('../wasm/ghostty-vt.wasm', import.meta.url);
+
+/** URL pointing to the `ReleaseSmall` `ghostty-vt-small.wasm` binary relative to this module. */
+export const smallWasmUrl: URL = new URL('../wasm/ghostty-vt-small.wasm', import.meta.url);
 
 export type WasmSource =
 	| URL
