@@ -34,7 +34,7 @@ node = "26.13.1"
 ] }
 
 [env]
-# The CLIs in node_modules/.bin (oxlint, oxfmt, tsc, knip, ...) run bare.
+# The CLIs in node_modules/.bin (oxlint, oxfmt, knip, tsdown, ...) run bare.
 _.path = ["{{config_root}}/node_modules/.bin"]
 
 # Installs node_modules from bun.lock before every mise run and mise exec.

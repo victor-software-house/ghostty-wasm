@@ -1,7 +1,8 @@
 import cloudflare from '@cloudflare/oxlint-config';
+import type { OxlintConfig } from 'oxlint';
 import { defineConfig } from 'oxlint';
 
-export default defineConfig({
+const config: OxlintConfig = defineConfig({
 	extends: [cloudflare],
 	env: cloudflare.env,
 	ignorePatterns: ['dist/**'],
@@ -49,3 +50,5 @@ export default defineConfig({
 		},
 	],
 });
+
+export default config;
