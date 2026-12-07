@@ -1,14 +1,17 @@
+import type { UserConfig } from 'tsdown';
 import { defineConfig } from 'tsdown';
 
-export default defineConfig({
+const config: UserConfig = defineConfig({
 	entry: {
 		index: 'src/index.ts',
 	},
 	format: ['esm'],
-	dts: true,
+	dts: { oxc: {} },
 	sourcemap: true,
 	clean: true,
 	target: 'node26',
 	platform: 'node',
 	unbundle: true,
 });
+
+export default config;

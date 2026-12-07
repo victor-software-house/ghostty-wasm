@@ -65,13 +65,13 @@ export const CELL_DATA_WIDE = 3;
 export const CELL_WIDE_WIDE = 1;
 export const CELL_WIDE_SPACER_TAIL = 2;
 
-export const STYLE_FLAG_BOLD = 1 << 0;
-export const STYLE_FLAG_ITALIC = 1 << 1;
-export const STYLE_FLAG_FAINT = 1 << 2;
-export const STYLE_FLAG_INVERSE = 1 << 4;
-export const STYLE_FLAG_INVISIBLE = 1 << 5;
-export const STYLE_FLAG_STRIKETHROUGH = 1 << 6;
-export const STYLE_FLAG_UNDERLINE_MASK = 0x7 << 8;
+export const STYLE_FLAG_BOLD: number = 1 << 0;
+export const STYLE_FLAG_ITALIC: number = 1 << 1;
+export const STYLE_FLAG_FAINT: number = 1 << 2;
+export const STYLE_FLAG_INVERSE: number = 1 << 4;
+export const STYLE_FLAG_INVISIBLE: number = 1 << 5;
+export const STYLE_FLAG_STRIKETHROUGH: number = 1 << 6;
+export const STYLE_FLAG_UNDERLINE_MASK: number = 0x7 << 8;
 
 export interface LibGhosttyVtExports {
 	readonly memory: WebAssembly.Memory;
