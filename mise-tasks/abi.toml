@@ -1,0 +1,8 @@
+["abi:generate"]
+description = "Write the bindings from the wasm and its headers"
+run = "bun mise-tasks/abi/generate.ts"
+
+["abi:check"]
+description = "Check that the bindings match a fresh run of abi:generate"
+tags = ["check"]
+run = "bun mise-tasks/abi/generate.ts --check"

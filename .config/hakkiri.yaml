@@ -17,3 +17,7 @@ files:
   "node_modules/**": {styles: []}
   # A tool writes CHANGELOG.md; nobody edits it by hand.
   "CHANGELOG.md": {styles: []}
+  # mise run abi:generate writes these files from the wasm and the upstream
+  # headers; nobody edits them by hand.
+  "src/generated/**": {styles: []}
+  "wasm/*.wasm.d.mts": {styles: []}

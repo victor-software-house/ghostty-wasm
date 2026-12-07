@@ -22,8 +22,9 @@
 		"noImplicitReturns": true,
 		"noFallthroughCasesInSwitch": true,
 		"paths": {
-			"@/*": ["./src/*"]
+			"@/*": ["./src/*"],
+			"@abi/*": ["./mise-tasks/abi/lib/*"]
 		}
 	},
-	"include": ["src/**/*.ts", "test/**/*.ts", "*.config.ts"]
+	"include": ["src/**/*.ts", "test/**/*.ts", "mise-tasks/**/*.ts", "*.config.ts"]
 }

@@ -1,48 +1,9 @@
-export type { CursorState, LibGhosttyVtExports, RgbColor, ScrollbarInfo } from '@/abi';
+export type { LibGhosttyVtExports, RgbColor } from '@/abi';
+export type * from '@/layout';
 export type { LoadGhosttyVtOptions, WasmSource } from '@/loader';
 
-export {
-	CELL_DATA_WIDE,
-	CELL_WIDE_SPACER_TAIL,
-	CELL_WIDE_WIDE,
-	GHOSTTY_SUCCESS,
-	GHOSTTY_VT_SHA256,
-	GHOSTTY_VT_SMALL_SHA256,
-	GHOSTTY_VT_VERSION,
-	RS_CELL_BG_COLOR,
-	RS_CELL_FG_COLOR,
-	RS_CELL_GRAPHEMES_UTF8,
-	RS_CELL_HAS_STYLING,
-	RS_CELL_RAW,
-	RS_CELL_STYLE,
-	RS_DATA_COLORS,
-	RS_DATA_COLS,
-	RS_DATA_CURSOR,
-	RS_DATA_DIRTY,
-	RS_DATA_ROW_ITERATOR,
-	RS_DATA_ROWS,
-	RS_DIRTY_FALSE,
-	RS_DIRTY_FULL,
-	RS_DIRTY_PARTIAL,
-	RS_ROW_CELLS,
-	RS_ROW_DIRTY,
-	RS_ROW_VIEWPORT_Y,
-	SCROLL_BOTTOM,
-	SCROLL_DELTA,
-	SCROLL_TOP,
-	STYLE_FLAG_BOLD,
-	STYLE_FLAG_FAINT,
-	STYLE_FLAG_INVERSE,
-	STYLE_FLAG_INVISIBLE,
-	STYLE_FLAG_ITALIC,
-	STYLE_FLAG_STRIKETHROUGH,
-	STYLE_FLAG_UNDERLINE_MASK,
-	TERM_DATA_SCROLLBAR,
-	TERM_OPT_COLOR_BG,
-	TERM_OPT_COLOR_CURSOR,
-	TERM_OPT_COLOR_FG,
-	TERM_OPT_SCROLLBACK_MAX_LINES,
-} from '@/abi';
+export { GHOSTTY_VT_SHA256, GHOSTTY_VT_SMALL_SHA256 } from '@/abi';
+export * from '@/generated/ghostty-vt';
 export {
 	allocOpaqueHandle,
 	extractGhosttyVtExports,
@@ -51,3 +12,4 @@ export {
 	smallWasmUrl,
 	wasmUrl,
 } from '@/loader';
+export { ghosttyModeAnsi, ghosttyModeNew, ghosttyModeValue } from '@/modes';
