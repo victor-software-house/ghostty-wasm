@@ -11,8 +11,12 @@ This package ships the signed `libghostty-vt` binary and its TypeScript bindings
    When the binary moves, update `wasm/ghostty-vt.wasm.minisig`, `GHOSTTY_VT_SHA256`, `README.md`, and `THIRD-PARTY-NOTICES.md` in one change, and run `mise run abi:generate`.
 3. **Generated bindings.**
    `mise run abi:generate` writes `src/generated/ghostty-vt.ts` and the `wasm/*.wasm.d.mts` declarations; never edit them by hand.
-   The wasm's `ghostty_type_json()` gives the layouts, its export table the signatures, and the C headers at the release tag the names, docs and `#define` values.
+   A new function-like macro in the headers fails the tests until `src/macros.ts` has a function for it.
    `mise run abi:check` fails when a written file is stale.
+   The bindings come from three sources:
+   - the wasm's `ghostty_type_json()` gives the layouts;
+   - the wasm's export table gives the signatures;
+   - the C headers at the release tag give the names, docs and `#define` values.
 4. **Checks.**
    Pull request CI runs `mise run verify` for format, lint, types, tests, package checks, and `ver check`.
 5. **Releases.**

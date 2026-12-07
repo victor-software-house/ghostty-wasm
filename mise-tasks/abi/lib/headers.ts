@@ -1,16 +1,23 @@
 /**
- * Reads the libghostty-vt C headers: each function's declaration and doc summary, and each #define value.
+ * Reads the libghostty-vt C headers: each function's declaration and doc summary, and each #define.
  */
 
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { match, P } from 'ts-pattern';
+import { ghosttyModeNew } from '@/modes';
+
+export interface HeaderParam {
+	readonly name: string;
+	/** The C type without `const`, such as `GhosttyTerminalData` or `uint8_t*`. */
+	readonly type: string;
+}
 
 export interface HeaderFunction {
 	readonly file: string;
 	readonly declaration: string;
 	readonly returns: string;
-	readonly params: ReadonlyArray<string>;
+	readonly params: ReadonlyArray<HeaderParam>;
 	readonly summary: string;
 }
 
@@ -23,17 +30,28 @@ export interface HeaderDefine {
 export interface Headers {
 	readonly functions: ReadonlyMap<string, HeaderFunction>;
 	readonly defines: ReadonlyMap<string, HeaderDefine>;
+	/** Each function-like macro, with the header that defines it. */
+	readonly macros: ReadonlyMap<string, string>;
 }
 
-/** Defines whose body is C syntax, such as `: int`, which no constant can hold. */
-const SYNTAX_DEFINES: ReadonlySet<string> = new Set(['GHOSTTY_ENUM_TYPED']);
+/** Defines whose body is C syntax, such as `: int` or a compiler attribute, which no constant can hold. */
+const SYNTAX_DEFINES: ReadonlySet<string> = new Set([
+	'GHOSTTY_API',
+	'GHOSTTY_DEPRECATED',
+	'GHOSTTY_ENUM_TYPED',
+]);
+
+const INCLUDE_GUARD = /^GHOSTTY_VT_\w+_H$/;
 
 const INT_MAX = 2_147_483_647;
 
 const DECLARATION =
 	/(\/\*\*(?:(?!\*\/)[\s\S])*\*\/\s*)?^GHOSTTY_API\s+([^;{]*?)\b(ghostty_\w+)\s*\(([^;]*?)\)\s*;/gm;
 
-const DEFINE = /^#define\s+(GHOSTTY_[A-Z0-9_]+)[ \t]+((?:[^\n\\]|\\\n)+)$/gm;
+const DEFINE = /^[ \t]*#[ \t]*define[ \t]+(GHOSTTY_[A-Z0-9_]+)(\()?[ \t]*((?:[^\n\\]|\\\n)*)$/gm;
+
+/** Any line that defines a `GHOSTTY_` name, however it is spaced. */
+const DEFINE_LINE = /^[ \t]*#[ \t]*define[ \t]+GHOSTTY_/gm;
 
 const TOKEN =
 	/\s*(?:(?<number>0[xX][\dA-Fa-f]+|\d+)[LUlu]*|"(?<string>[^"]*)"|(?<word>[A-Z_a-z]\w*)|(?<symbol><<|[&(),|]))/gy;
@@ -171,7 +189,7 @@ class DefineExpression {
 		this.#expect(',');
 		const ansi = this.#next().value === 'true';
 		this.#expect(')');
-		return (value & 0x7f_ff) | (ansi ? 0x80_00 : 0);
+		return ghosttyModeNew(value, ansi);
 	}
 }
 
@@ -194,6 +212,15 @@ function compact(text: string): string {
 	return text.replaceAll(/\s+/g, ' ').replaceAll(' *', '*').trim();
 }
 
+function readParam(param: string): HeaderParam {
+	const found = /^(.*?)(\w+)\s*(?:\[[^\]]*\])?$/.exec(param);
+	if (found === null) {
+		throw new SyntaxError(`cannot read the parameter ${param}`);
+	}
+	const [, type = '', name = ''] = found;
+	return { name, type: compact(type.replaceAll(/\bconst\b/g, '')) };
+}
+
 function readFunction(
 	file: string,
 	[, comment = '', returns = '', name = '', list = '']: RegExpExecArray,
@@ -211,7 +238,7 @@ function readFunction(
 		file,
 		declaration: `${compact(returns)} ${name}(${params.join(', ')})`,
 		returns: compact(returns.replaceAll(/\bconst\b/g, '')),
-		params: params.map((param) => /(\w+)\s*(?:\[[^\]]*\])?$/.exec(param)?.[1] ?? 'arg'),
+		params: params.map((param) => readParam(param)),
 		summary: summaryOf(comment),
 	};
 }
@@ -227,8 +254,49 @@ async function headerFiles(include: string): Promise<ReadonlyArray<string>> {
 		.toSorted();
 }
 
+interface DefineBody {
+	readonly file: string;
+	readonly note: string;
+	readonly body: string;
+}
+
+/** One `#define GHOSTTY_*` line, with its continuation lines joined. */
+interface DefineLine {
+	readonly file: string;
+	readonly name: string;
+	readonly takesParameters: boolean;
+	readonly body: string;
+}
+
+/** Reads every `#define GHOSTTY_*` of a header, and fails when a line escapes the reader. */
+function defineLines(file: string, text: string): ReadonlyArray<DefineLine> {
+	const found = [...text.matchAll(DEFINE)];
+	const lines = text.match(DEFINE_LINE)?.length ?? 0;
+	if (found.length !== lines) {
+		throw new SyntaxError(
+			`${file} has ${String(lines)} #define GHOSTTY_ lines, but the reader read ${String(found.length)}`,
+		);
+	}
+	return found.map(([, name = '', parameters, body = '']) => ({
+		file,
+		name,
+		takesParameters: parameters !== undefined,
+		body: body.replaceAll('\\\n', ' '),
+	}));
+}
+
+/** The value of a define, or nothing for an include guard. */
+function valueBody({ file, name, body }: DefineLine): Array<readonly [string, DefineBody]> {
+	const value = body.replaceAll(/\/\*.*?\*\//g, '').trim();
+	if (value === '' && INCLUDE_GUARD.test(name)) {
+		return [];
+	}
+	const note = /\/\*\*<\s*(.*?)\s*\*\//.exec(body)?.[1] ?? '';
+	return [[name, { file, note, body: value }] as const];
+}
+
 /**
- * Reads every `GHOSTTY_API` declaration and every `#define GHOSTTY_*` value under `include/ghostty/vt`.
+ * Reads every `GHOSTTY_API` declaration and every `#define GHOSTTY_*` under `include/ghostty/vt`.
  *
  * `enums` maps each enum constant's C name to its value, for defines built from them.
  */
@@ -249,20 +317,15 @@ export async function readHeaders(
 			),
 		),
 	);
-	const bodies = new Map(
-		sources.flatMap(({ file, text }) =>
-			[...text.matchAll(DEFINE)].flatMap(([, name = '', body = '']) => {
-				if (SYNTAX_DEFINES.has(name)) {
-					return [];
-				}
-				const joined = body.replaceAll('\\\n', ' ');
-				const note = /\/\*\*<\s*(.*?)\s*\*\//.exec(joined)?.[1] ?? '';
-				return [
-					[name, { file, note, body: joined.replaceAll(/\/\*.*?\*\//g, '').trim() }] as const,
-				];
-			}),
+	const lines = sources
+		.flatMap(({ file, text }) => defineLines(file, text))
+		.filter(({ name }) => !SYNTAX_DEFINES.has(name));
+	const macros = new Map(
+		lines.flatMap(({ file, name, takesParameters }) =>
+			takesParameters ? [[name, file] as const] : [],
 		),
 	);
+	const bodies = new Map(lines.flatMap((line) => (line.takesParameters ? [] : valueBody(line))));
 	const defines = new Map<string, HeaderDefine>();
 	const resolve = (name: string): number | string => {
 		const known = enums.get(name) ?? defines.get(name)?.value;
@@ -280,5 +343,9 @@ export async function readHeaders(
 	for (const name of bodies.keys()) {
 		resolve(name);
 	}
-	return { functions, defines: new Map([...defines].toSorted(([a], [b]) => a.localeCompare(b))) };
+	return {
+		functions,
+		defines: new Map([...defines].toSorted(([a], [b]) => a.localeCompare(b))),
+		macros: new Map([...macros].toSorted(([a], [b]) => a.localeCompare(b))),
+	};
 }

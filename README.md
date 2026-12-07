@@ -36,13 +36,15 @@ The bindings cover the whole libghostty-vt `1.0.2` C API.
 
 | Export | Contains |
 |:--|:--|
-| `GhosttyVtFunctions` | Every exported function, typed by its wasm signature, with its C declaration in the docs |
+| `GhosttyVtFunctions` | Every exported function, typed by its wasm signature and C declaration, with the C declaration in its docs |
 | Enums such as `GhosttyResult` | The values of each C enum, and `<Enum>Keys` with the value type of each option key |
 | Layouts such as `GhosttySelection` | The size, alignment and fields of each struct, union, packed integer, alias, handle and callback |
 | `GHOSTTY_VT_TYPES` | Every type by name, as `ghostty_type_json()` reports it |
 | `GHOSTTY_*` constants | Each `#define` value of the headers, such as `GHOSTTY_MODE_INSERT` |
-| `ghosttyModeNew` and its pair | The `static inline` mode helpers of `modes.h` |
+| `ghosttyModeNew`, `ghosttyModeValue`, `ghosttyModeAnsi` | The `static inline` mode functions of `modes.h` |
+| `ghosttyInitSized`, `ghosttyColorPaletteMaskSet` and the other macro functions | One function for each function-like macro of the headers, which `GHOSTTY_VT_MACROS` lists |
 
+Enum parameters and results take their enum's type.
 A 64-bit parameter, such as a `GhosttyCell`, is a `bigint`.
 A struct passed by value is a pointer to it.
 

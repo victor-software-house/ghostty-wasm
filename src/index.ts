@@ -12,4 +12,5 @@ export {
 	smallWasmUrl,
 	wasmUrl,
 } from '@/loader';
+export * from '@/macros';
 export { ghosttyModeAnsi, ghosttyModeNew, ghosttyModeValue } from '@/modes';

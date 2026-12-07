@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/victor-software-house/qctl/main/schema/tasks.schema.json
+schema_version: 6
+prefix: GHW
+active: null
+queue:
+  - id: GHW-001
+    title: Remove the loader's log import option
+    scope: src/loader.ts
+    outcome: >-
+      loadGhosttyVt takes no imports option, because libghostty-vt 1.0.2 imports
+      nothing.
+    blocked_by: []
+    acceptance:
+      - LoadGhosttyVtOptions has no log field.
+      - The loader instantiates the module with an empty import object.
+
+  - id: GHW-002
+    title: Lint the abi task headers with the house prose rules
+    scope: .config/hakkiri.yaml
+    outcome: >-
+      ProseStyle reads mise task header lines as markers, and hakkiri lints the abi
+      task files with every rule.
+    blocked_by: []
+    acceptance:
+      - The UndefinedAcronym override for mise-tasks/abi is gone from .config/hakkiri.yaml.
+      - No TODO(GHW-002) reference remains.
+    notes:
+      - 'The fix belongs in victor-software-house/prose-style: UndefinedAcronym flags the MISE marker of //MISE and #MISE lines.'
+archive: []
+horizon: []

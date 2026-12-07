@@ -4,13 +4,16 @@ import { GHOSTTY_VT_SHA256, GHOSTTY_VT_SMALL_SHA256 } from '@/abi';
 import {
 	GHOSTTY_MODE_INSERT,
 	GHOSTTY_MODE_ORIGIN,
+	GHOSTTY_STYLE_UNDERLINE_SHIFT,
 	GHOSTTY_VT_FUNCTIONS,
+	GHOSTTY_VT_MACROS,
 	GHOSTTY_VT_TYPES,
 	GHOSTTY_VT_VERSION,
 	GhosttyRenderStateData,
 	GhosttyRenderStateDirty,
 	GhosttyRenderStateRowCellsData,
 	GhosttyRenderStateRowData,
+	GhosttyColorPaletteMask,
 	GhosttyFormatterOption,
 	GhosttyGridRef,
 	GhosttyPoint,
@@ -20,10 +23,20 @@ import {
 	GhosttySelection,
 	GhosttySelectionGestureEventOption,
 	GhosttySelectionGestureEventType,
+	GhosttySgrUnderline,
+	GhosttyTerminalSelectWordOptions,
 	GhosttyTerminalData,
 	GhosttyTerminalOption,
 } from '@/generated/ghostty-vt';
 import { allocOpaqueHandle, loadGhosttyVt, parseHexRgb, smallWasmUrl, wasmUrl } from '@/loader';
+import {
+	ghosttyColorPaletteMaskIsSet,
+	ghosttyColorPaletteMaskSet,
+	ghosttyColorPaletteMaskUnset,
+	ghosttyInitSized,
+	ghosttyStyleUnderline,
+	ghosttyVtVersionAtLeast,
+} from '@/macros';
 import { ghosttyModeAnsi, ghosttyModeNew, ghosttyModeValue } from '@/modes';
 
 describe('@victor-software-house/ghostty-wasm', () => {
@@ -40,7 +53,7 @@ describe('@victor-software-house/ghostty-wasm', () => {
 	test('the function table names every function both builds export, with its parameter count', async () => {
 		for (const url of [wasmUrl, smallWasmUrl]) {
 			const module = await WebAssembly.compile(await Bun.file(url).bytes());
-			const { exports } = await WebAssembly.instantiate(module, { env: { log: () => undefined } });
+			const { exports } = await WebAssembly.instantiate(module);
 			const exported = WebAssembly.Module.exports(module)
 				.filter((entry) => entry.kind === 'function')
 				.map((entry) => entry.name)
@@ -161,6 +174,57 @@ describe('@victor-software-house/ghostty-wasm', () => {
 		expect(ghosttyModeValue(GHOSTTY_MODE_INSERT)).toBe(4);
 		expect(ghosttyModeAnsi(GHOSTTY_MODE_INSERT)).toBe(true);
 		expect(ghosttyModeAnsi(GHOSTTY_MODE_ORIGIN)).toBe(false);
+	});
+
+	test('64-bit and float values keep their wasm types', () => {
+		const wide = Object.entries(GHOSTTY_VT_FUNCTIONS).filter(([, { params, result }]) =>
+			[...params, result].some((value) => value !== null && value !== 'i32'),
+		);
+		expect(Object.fromEntries(wide)).toEqual({
+			ghostty_cell_get: { params: ['i64', 'i32', 'i32'], result: 'i32' },
+			ghostty_cell_get_multi: { params: ['i64', 'i32', 'i32', 'i32', 'i32'], result: 'i32' },
+			ghostty_color_contrast: { params: ['i32', 'i32'], result: 'f64' },
+			ghostty_color_luminance: { params: ['i32'], result: 'f64' },
+			ghostty_color_perceived_luminance: { params: ['i32'], result: 'f64' },
+			ghostty_kitty_graphics_animation_tick: { params: ['i32', 'i64', 'i32'], result: 'i32' },
+			ghostty_row_get: { params: ['i64', 'i32', 'i32'], result: 'i32' },
+			ghostty_row_get_multi: { params: ['i64', 'i32', 'i32', 'i32', 'i32'], result: 'i32' },
+		});
+	});
+
+	test('src/macros.ts has a function for each function-like macro', async () => {
+		const exported = new Set(
+			Object.entries(await import('@/macros')).flatMap(([name, value]) =>
+				typeof value === 'function' ? [name] : [],
+			),
+		);
+		const names = Object.keys(GHOSTTY_VT_MACROS).map((name) =>
+			name.toLowerCase().replaceAll(/_([a-z])/g, (_, char: string) => char.toUpperCase()),
+		);
+		expect(names.filter((name) => !exported.has(name))).toEqual([]);
+	});
+
+	test('the macro helpers match the C macros', () => {
+		const view = new DataView(new ArrayBuffer(GhosttyColorPaletteMask.size + 8));
+		ghosttyColorPaletteMaskSet(view, 8, 200);
+		expect(ghosttyColorPaletteMaskIsSet(view, 8, 200)).toBe(true);
+		expect(ghosttyColorPaletteMaskIsSet(view, 8, 199)).toBe(false);
+		expect(view.getBigUint64(8 + 3 * 8, true)).toBe(1n << 8n);
+		ghosttyColorPaletteMaskUnset(view, 8, 200);
+		expect(ghosttyColorPaletteMaskIsSet(view, 8, 200)).toBe(false);
+
+		expect(ghosttyStyleUnderline(GhosttySgrUnderline.CURLY << GHOSTTY_STYLE_UNDERLINE_SHIFT)).toBe(
+			GhosttySgrUnderline.CURLY,
+		);
+		expect(ghosttyVtVersionAtLeast(1, 0, 2)).toBe(true);
+		expect(ghosttyVtVersionAtLeast(1, 0, 3)).toBe(false);
+		expect(ghosttyVtVersionAtLeast(0, 9, 9)).toBe(true);
+
+		const options = new DataView(new ArrayBuffer(8 + GhosttyTerminalSelectWordOptions.size), 4);
+		options.setUint8(4 + GhosttyTerminalSelectWordOptions.size - 1, 0xff);
+		ghosttyInitSized(options, 4, GhosttyTerminalSelectWordOptions);
+		expect(options.getUint32(4, true)).toBe(GhosttyTerminalSelectWordOptions.size);
+		expect(options.getUint8(4 + GhosttyTerminalSelectWordOptions.size - 1)).toBe(0);
 	});
 
 	test('instantiates small variant cleanly', async () => {

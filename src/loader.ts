@@ -37,6 +37,10 @@ function isWasmTable(value: unknown): value is WebAssembly.Table {
 	return objectTag(value) === '[object WebAssembly.Table]';
 }
 
+function isWasmGlobal(value: unknown): value is WebAssembly.Global {
+	return objectTag(value) === '[object WebAssembly.Global]';
+}
+
 function isWasmModule(value: WasmSource): value is WebAssembly.Module {
 	return objectTag(value) === '[object WebAssembly.Module]';
 }
@@ -79,6 +83,10 @@ export function extractGhosttyVtExports(raw: WebAssembly.Exports): LibGhosttyVtE
 	if (!isWasmTable(table)) {
 		throw new Error('ghostty-vt.wasm missing __indirect_function_table export');
 	}
+	const stackPointer = raw['__stack_pointer'];
+	if (!isWasmGlobal(stackPointer)) {
+		throw new Error('ghostty-vt.wasm missing __stack_pointer export');
+	}
 	const functions = bindGhosttyVtFunctions(
 		<K extends keyof GhosttyVtFunctions>(name: K, arity: number) => {
 			const fn = raw[name];
@@ -88,7 +96,7 @@ export function extractGhosttyVtExports(raw: WebAssembly.Exports): LibGhosttyVtE
 			return fn;
 		},
 	);
-	return { ...functions, memory, __indirect_function_table: table };
+	return { ...functions, memory, __stack_pointer: stackPointer, __indirect_function_table: table };
 }
 
 async function instantiateResponse(

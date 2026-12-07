@@ -21,3 +21,6 @@ files:
   # headers; nobody edits them by hand.
   "src/generated/**": {styles: []}
   "wasm/*.wasm.d.mts": {styles: []}
+  # mise reads its task settings from comment lines that start with its name
+  # in capitals. That word marks the line for mise. TODO(GHW-002)
+  "mise-tasks/abi/{check,generate}.ts": {ProseStyle.UndefinedAcronym: "off"}

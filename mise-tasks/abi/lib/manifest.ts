@@ -197,7 +197,7 @@ const moduleExports = z.looseObject({
 
 /** Instantiates the module, calls `ghostty_type_json()` and parses the manifest it writes. */
 export async function readManifest(bytes: Uint8Array<ArrayBuffer>): Promise<Manifest> {
-	const { instance } = await WebAssembly.instantiate(bytes, { env: { log: () => undefined } });
+	const { instance } = await WebAssembly.instantiate(bytes);
 	const { memory, ghostty_type_json: typeJson } = moduleExports.parse(instance.exports);
 	const pointer = typeJson();
 	const heap = new Uint8Array(memory.buffer);

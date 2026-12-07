@@ -14,11 +14,12 @@ export interface RgbColor {
 }
 
 /**
- * The instantiated module: every exported function, its memory and its function table.
+ * The instantiated module: every exported function, its memory, its stack pointer and its function table.
  *
  * The table contains the callbacks the C API takes, such as an allocator's vtable or a formatter's writer.
  */
 export interface LibGhosttyVtExports extends GhosttyVtFunctions {
 	readonly memory: WebAssembly.Memory;
+	readonly __stack_pointer: WebAssembly.Global;
 	readonly __indirect_function_table: WebAssembly.Table;
 }

@@ -11,7 +11,6 @@ export const GHOSTTY_VT_ABI = {
 	max_alignment: 16,
 	endian: 'little',
 } as const;
-
 /** The struct layout of `GhosttyAllocator` on wasm32. */
 export const GhosttyAllocator = {
 	kind: 'struct',
@@ -155,7 +154,6 @@ export const GhosttyBuildInfo = {
 	MAX_VALUE: 2_147_483_647,
 } as const;
 export type GhosttyBuildInfo = (typeof GhosttyBuildInfo)[keyof typeof GhosttyBuildInfo];
-
 /** The value type each key of `GhosttyBuildInfo` reads or writes. */
 export const GhosttyBuildInfoKeys = {
 	SIMD: { type: 'bool', direction: 'out' },
@@ -255,7 +253,6 @@ export const GhosttyCellData = {
 	MAX_VALUE: 2_147_483_647,
 } as const;
 export type GhosttyCellData = (typeof GhosttyCellData)[keyof typeof GhosttyCellData];
-
 /** The value type each key of `GhosttyCellData` reads or writes. */
 export const GhosttyCellDataKeys = {
 	CODEPOINT: { type: 'u32', direction: 'out' },
@@ -618,7 +615,6 @@ export const GhosttyFormatterOption = {
 } as const;
 export type GhosttyFormatterOption =
 	(typeof GhosttyFormatterOption)[keyof typeof GhosttyFormatterOption];
-
 /** The value type each key of `GhosttyFormatterOption` reads or writes. */
 export const GhosttyFormatterOptionKeys = {
 	EMIT: { type: 'GhosttyFormatterFormat', direction: 'in' },
@@ -865,7 +861,6 @@ export const GhosttyKeyEncoderOption = {
 } as const;
 export type GhosttyKeyEncoderOption =
 	(typeof GhosttyKeyEncoderOption)[keyof typeof GhosttyKeyEncoderOption];
-
 /** The value type each key of `GhosttyKeyEncoderOption` reads or writes. */
 export const GhosttyKeyEncoderOptionKeys = {
 	CURSOR_KEY_APPLICATION: { type: 'bool', direction: 'in' },
@@ -893,7 +888,6 @@ export const GhosttyKittyGraphicsData = {
 } as const;
 export type GhosttyKittyGraphicsData =
 	(typeof GhosttyKittyGraphicsData)[keyof typeof GhosttyKittyGraphicsData];
-
 /** The value type each key of `GhosttyKittyGraphicsData` reads or writes. */
 export const GhosttyKittyGraphicsDataKeys = {
 	PLACEMENT_ITERATOR: { type: 'GhosttyKittyGraphicsPlacementIterator', direction: 'out' },
@@ -919,7 +913,6 @@ export const GhosttyKittyGraphicsImageData = {
 } as const;
 export type GhosttyKittyGraphicsImageData =
 	(typeof GhosttyKittyGraphicsImageData)[keyof typeof GhosttyKittyGraphicsImageData];
-
 /** The value type each key of `GhosttyKittyGraphicsImageData` reads or writes. */
 export const GhosttyKittyGraphicsImageDataKeys = {
 	ID: { type: 'u32', direction: 'out' },
@@ -952,7 +945,6 @@ export const GhosttyKittyGraphicsPlacementData = {
 } as const;
 export type GhosttyKittyGraphicsPlacementData =
 	(typeof GhosttyKittyGraphicsPlacementData)[keyof typeof GhosttyKittyGraphicsPlacementData];
-
 /** The value type each key of `GhosttyKittyGraphicsPlacementData` reads or writes. */
 export const GhosttyKittyGraphicsPlacementDataKeys = {
 	IMAGE_ID: { type: 'u32', direction: 'out' },
@@ -980,7 +972,6 @@ export const GhosttyKittyGraphicsPlacementIteratorOption = {
 } as const;
 export type GhosttyKittyGraphicsPlacementIteratorOption =
 	(typeof GhosttyKittyGraphicsPlacementIteratorOption)[keyof typeof GhosttyKittyGraphicsPlacementIteratorOption];
-
 /** The value type each key of `GhosttyKittyGraphicsPlacementIteratorOption` reads or writes. */
 export const GhosttyKittyGraphicsPlacementIteratorOptionKeys = {
 	LAYER: { type: 'u32', direction: 'in' },
@@ -1115,7 +1106,6 @@ export const GhosttyMouseEncoderOption = {
 } as const;
 export type GhosttyMouseEncoderOption =
 	(typeof GhosttyMouseEncoderOption)[keyof typeof GhosttyMouseEncoderOption];
-
 /** The value type each key of `GhosttyMouseEncoderOption` reads or writes. */
 export const GhosttyMouseEncoderOptionKeys = {
 	EVENT: { type: 'GhosttyMouseTrackingMode', direction: 'in' },
@@ -1251,7 +1241,6 @@ export const GhosttyOscCommandData = {
 } as const;
 export type GhosttyOscCommandData =
 	(typeof GhosttyOscCommandData)[keyof typeof GhosttyOscCommandData];
-
 /** The value type each key of `GhosttyOscCommandData` reads or writes. */
 export const GhosttyOscCommandDataKeys = {
 	CHANGE_WINDOW_TITLE_STR: { type: 'GhosttyString', direction: 'out' },
@@ -1303,7 +1292,6 @@ export const GhosttyOscOption = {
 	MAX_VALUE: 2_147_483_647,
 } as const;
 export type GhosttyOscOption = (typeof GhosttyOscOption)[keyof typeof GhosttyOscOption];
-
 /** The value type each key of `GhosttyOscOption` reads or writes. */
 export const GhosttyOscOptionKeys = {
 	UNKNOWN_MAX_BYTES: { type: 'u32', direction: 'in' },
@@ -1517,7 +1505,6 @@ export const GhosttyRenderStateData = {
 } as const;
 export type GhosttyRenderStateData =
 	(typeof GhosttyRenderStateData)[keyof typeof GhosttyRenderStateData];
-
 /** The value type each key of `GhosttyRenderStateData` reads or writes. */
 export const GhosttyRenderStateDataKeys = {
 	COLS: { type: 'u16', direction: 'out' },
@@ -1581,7 +1568,6 @@ export const GhosttyRenderStateImageData = {
 } as const;
 export type GhosttyRenderStateImageData =
 	(typeof GhosttyRenderStateImageData)[keyof typeof GhosttyRenderStateImageData];
-
 /** The value type each key of `GhosttyRenderStateImageData` reads or writes. */
 export const GhosttyRenderStateImageDataKeys = {
 	PROTOCOL: { type: 'GhosttyImageProtocol', direction: 'out' },
@@ -1627,7 +1613,6 @@ export const GhosttyRenderStateOption = {
 } as const;
 export type GhosttyRenderStateOption =
 	(typeof GhosttyRenderStateOption)[keyof typeof GhosttyRenderStateOption];
-
 /** The value type each key of `GhosttyRenderStateOption` reads or writes. */
 export const GhosttyRenderStateOptionKeys = {
 	DIRTY: { type: 'GhosttyRenderStateDirty', direction: 'in' },
@@ -1664,7 +1649,6 @@ export const GhosttyRenderStateRowCellsData = {
 } as const;
 export type GhosttyRenderStateRowCellsData =
 	(typeof GhosttyRenderStateRowCellsData)[keyof typeof GhosttyRenderStateRowCellsData];
-
 /** The value type each key of `GhosttyRenderStateRowCellsData` reads or writes. */
 export const GhosttyRenderStateRowCellsDataKeys = {
 	RAW: { type: 'GhosttyCell', direction: 'out' },
@@ -1692,7 +1676,6 @@ export const GhosttyRenderStateRowData = {
 } as const;
 export type GhosttyRenderStateRowData =
 	(typeof GhosttyRenderStateRowData)[keyof typeof GhosttyRenderStateRowData];
-
 /** The value type each key of `GhosttyRenderStateRowData` reads or writes. */
 export const GhosttyRenderStateRowDataKeys = {
 	DIRTY: { type: 'bool', direction: 'out' },
@@ -1723,7 +1706,6 @@ export const GhosttyRenderStateRowOption = {
 } as const;
 export type GhosttyRenderStateRowOption =
 	(typeof GhosttyRenderStateRowOption)[keyof typeof GhosttyRenderStateRowOption];
-
 /** The value type each key of `GhosttyRenderStateRowOption` reads or writes. */
 export const GhosttyRenderStateRowOptionKeys = {
 	DIRTY: { type: 'bool', direction: 'in' },
@@ -1773,7 +1755,6 @@ export const GhosttyRowData = {
 	MAX_VALUE: 2_147_483_647,
 } as const;
 export type GhosttyRowData = (typeof GhosttyRowData)[keyof typeof GhosttyRowData];
-
 /** The value type each key of `GhosttyRowData` reads or writes. */
 export const GhosttyRowDataKeys = {
 	WRAP: { type: 'bool', direction: 'out' },
@@ -1813,7 +1794,6 @@ export const GhosttySearchData = {
 	MAX_VALUE: 2_147_483_647,
 } as const;
 export type GhosttySearchData = (typeof GhosttySearchData)[keyof typeof GhosttySearchData];
-
 /** The value type each key of `GhosttySearchData` reads or writes. */
 export const GhosttySearchDataKeys = {
 	STATUS: { type: 'GhosttySearchStatus', direction: 'out' },
@@ -1834,7 +1814,6 @@ export const GhosttySearchOption = {
 	MAX_VALUE: 2_147_483_647,
 } as const;
 export type GhosttySearchOption = (typeof GhosttySearchOption)[keyof typeof GhosttySearchOption];
-
 /** The value type each key of `GhosttySearchOption` reads or writes. */
 export const GhosttySearchOptionKeys = {
 	NEEDLE: { type: 'GhosttyString', direction: 'in' },
@@ -1954,7 +1933,6 @@ export const GhosttySelectionGestureData = {
 } as const;
 export type GhosttySelectionGestureData =
 	(typeof GhosttySelectionGestureData)[keyof typeof GhosttySelectionGestureData];
-
 /** The value type each key of `GhosttySelectionGestureData` reads or writes. */
 export const GhosttySelectionGestureDataKeys = {
 	CLICK_COUNT: { type: 'u8', direction: 'out' },
@@ -1984,7 +1962,6 @@ export const GhosttySelectionGestureEventOption = {
 } as const;
 export type GhosttySelectionGestureEventOption =
 	(typeof GhosttySelectionGestureEventOption)[keyof typeof GhosttySelectionGestureEventOption];
-
 /** The value type each key of `GhosttySelectionGestureEventOption` reads or writes. */
 export const GhosttySelectionGestureEventOptionKeys = {
 	REF: { type: 'GhosttyGridRef', direction: 'in' },
@@ -2248,7 +2225,6 @@ export const GhosttySnapshotDecoderData = {
 } as const;
 export type GhosttySnapshotDecoderData =
 	(typeof GhosttySnapshotDecoderData)[keyof typeof GhosttySnapshotDecoderData];
-
 /** The value type each key of `GhosttySnapshotDecoderData` reads or writes. */
 export const GhosttySnapshotDecoderDataKeys = {
 	MAX_CONTINUATION_BYTES: { type: 'u32', direction: 'out' },
@@ -2282,7 +2258,6 @@ export const GhosttySnapshotDecoderOption = {
 } as const;
 export type GhosttySnapshotDecoderOption =
 	(typeof GhosttySnapshotDecoderOption)[keyof typeof GhosttySnapshotDecoderOption];
-
 /** The value type each key of `GhosttySnapshotDecoderOption` reads or writes. */
 export const GhosttySnapshotDecoderOptionKeys = {
 	MAX_CONTINUATION_BYTES: { type: 'u32', direction: 'in' },
@@ -2456,7 +2431,6 @@ export const GhosttySysOption = {
 	MAX_VALUE: 2_147_483_647,
 } as const;
 export type GhosttySysOption = (typeof GhosttySysOption)[keyof typeof GhosttySysOption];
-
 /** The value type each key of `GhosttySysOption` reads or writes. */
 export const GhosttySysOptionKeys = {
 	USERDATA: { type: 'opaque', direction: 'in' },
@@ -2613,7 +2587,6 @@ export const GhosttyTerminalData = {
 	MAX_VALUE: 2_147_483_647,
 } as const;
 export type GhosttyTerminalData = (typeof GhosttyTerminalData)[keyof typeof GhosttyTerminalData];
-
 /** The value type each key of `GhosttyTerminalData` reads or writes. */
 export const GhosttyTerminalDataKeys = {
 	COLS: { type: 'u16', direction: 'out' },
@@ -2798,7 +2771,6 @@ export const GhosttyTerminalOption = {
 } as const;
 export type GhosttyTerminalOption =
 	(typeof GhosttyTerminalOption)[keyof typeof GhosttyTerminalOption];
-
 /** The value type each key of `GhosttyTerminalOption` reads or writes. */
 export const GhosttyTerminalOptionKeys = {
 	USERDATA: { type: 'opaque', direction: 'in' },
@@ -3361,7 +3333,7 @@ export const GhosttyWriterFn = {
 /**
  * Every type of the C API by name, as `ghostty_type_json()` reports it.
  *
- * The annotation checks each layout above against its kind's type in `@/layout`.
+ * The annotation checks each layout above against its type in `@/layout`.
  */
 export const GHOSTTY_VT_TYPES: Readonly<Record<GhosttyTypeName, GhosttyLayout>> = {
 	GhosttyAllocator,
@@ -4680,6 +4652,22 @@ export const GHOSTTY_VT_VERSION_MINOR = 0;
 /** `#define GHOSTTY_VT_VERSION_PATCH` in `ghostty/vt/version.h`. */
 export const GHOSTTY_VT_VERSION_PATCH = 2;
 
+/**
+ * Every function-like macro of the headers, with the header that defines it.
+ *
+ * `src/macros.ts` has a function for each, named in camel case.
+ */
+export const GHOSTTY_VT_MACROS = {
+	GHOSTTY_COLOR_PALETTE_MASK_BIT: 'ghostty/vt/color.h',
+	GHOSTTY_COLOR_PALETTE_MASK_IS_SET: 'ghostty/vt/color.h',
+	GHOSTTY_COLOR_PALETTE_MASK_SET: 'ghostty/vt/color.h',
+	GHOSTTY_COLOR_PALETTE_MASK_UNSET: 'ghostty/vt/color.h',
+	GHOSTTY_COLOR_PALETTE_MASK_WORD: 'ghostty/vt/color.h',
+	GHOSTTY_INIT_SIZED: 'ghostty/vt/types.h',
+	GHOSTTY_STYLE_UNDERLINE: 'ghostty/vt/style.h',
+	GHOSTTY_VT_VERSION_AT_LEAST: 'ghostty/vt/version.h',
+} as const;
+
 /** Every function the module exports, with the wasm value types of its parameters and result. */
 export const GHOSTTY_VT_FUNCTIONS = {
 	ghostty_alloc: { params: ['i32', 'i32'], result: 'i32' },
@@ -4938,9 +4926,10 @@ export const GHOSTTY_VT_FUNCTIONS = {
 } as const;
 
 /**
- * Every function the module exports, typed by its wasm signature.
+ * Every function the module exports, typed by its wasm signature and C declaration.
  *
- * Pointers, handles, sizes and enums are numbers.
+ * A parameter or result of a C enum type takes that enum's type.
+ * Pointers, handles and sizes are numbers.
  * A 64-bit value, such as a `GhosttyCell` passed by value, is a bigint.
  * A struct passed by value, such as `GhosttyPoint`, is a pointer to it.
  */
@@ -4957,14 +4946,14 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/build_info.h`: `GhosttyResult ghostty_build_info(GhosttyBuildInfo data, void*out)`
 	 */
-	readonly ghostty_build_info: (data: number, out: number) => number;
+	readonly ghostty_build_info: (data: GhosttyBuildInfo, out: number) => GhosttyResult;
 
 	/**
 	 * Get data from a cell.
 	 *
 	 * C, in `ghostty/vt/screen.h`: `GhosttyResult ghostty_cell_get(GhosttyCell cell, GhosttyCellData data, void*out)`
 	 */
-	readonly ghostty_cell_get: (cell: bigint, data: number, out: number) => number;
+	readonly ghostty_cell_get: (cell: bigint, data: GhosttyCellData, out: number) => GhosttyResult;
 
 	/**
 	 * Get multiple data fields from a cell in a single call.
@@ -4977,7 +4966,7 @@ export interface GhosttyVtFunctions {
 		keys: number,
 		values: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Calculate the WCAG contrast ratio between two RGB colors.
@@ -5019,7 +5008,7 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/color.h`: `GhosttyResult ghostty_color_parse(const char* value, size_t len, GhosttyColorRgb* out)`
 	 */
-	readonly ghostty_color_parse: (value: number, len: number, out: number) => number;
+	readonly ghostty_color_parse: (value: number, len: number, out: number) => GhosttyResult;
 
 	/**
 	 * Parse a Ghostty palette entry.
@@ -5031,14 +5020,14 @@ export interface GhosttyVtFunctions {
 		len: number,
 		outIndex: number,
 		outRgb: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Parse an X11 color name.
 	 *
 	 * C, in `ghostty/vt/color.h`: `GhosttyResult ghostty_color_parse_x11(const char* name, size_t len, GhosttyColorRgb* out)`
 	 */
-	readonly ghostty_color_parse_x11: (name: number, len: number, out: number) => number;
+	readonly ghostty_color_parse_x11: (name: number, len: number, out: number) => GhosttyResult;
 
 	/**
 	 * Calculate perceived luminance for an RGB color.
@@ -5060,11 +5049,11 @@ export interface GhosttyVtFunctions {
 	 * C, in `ghostty/vt/color_scheme.h`: `GhosttyResult ghostty_color_scheme_report_encode(GhosttyColorScheme scheme, uint8_t* buf, size_t buf_len, size_t* out_written)`
 	 */
 	readonly ghostty_color_scheme_report_encode: (
-		scheme: number,
+		scheme: GhosttyColorScheme,
 		buf: number,
 		bufLen: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Get the number of X11 color name entries.
@@ -5086,18 +5075,18 @@ export interface GhosttyVtFunctions {
 	 * C, in `ghostty/vt/focus.h`: `GhosttyResult ghostty_focus_encode(GhosttyFocusEvent event, uint8_t* buf, size_t buf_len, size_t* out_written)`
 	 */
 	readonly ghostty_focus_encode: (
-		event: number,
+		event: GhosttyFocusEvent,
 		buf: number,
 		bufLen: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Run the formatter and stream output to a writer.
 	 *
 	 * C, in `ghostty/vt/formatter.h`: `GhosttyResult ghostty_formatter_format(GhosttyFormatter formatter, GhosttyWriter writer)`
 	 */
-	readonly ghostty_formatter_format: (formatter: number, writer: number) => number;
+	readonly ghostty_formatter_format: (formatter: number, writer: number) => GhosttyResult;
 
 	/**
 	 * Run the formatter and return an allocated buffer with the output.
@@ -5109,7 +5098,7 @@ export interface GhosttyVtFunctions {
 		allocator: number,
 		outPtr: number,
 		outLen: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Run the formatter and produce output into your buffer.
@@ -5121,7 +5110,7 @@ export interface GhosttyVtFunctions {
 		buf: number,
 		bufLen: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Free a formatter instance.
@@ -5135,14 +5124,22 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/formatter.h`: `GhosttyResult ghostty_formatter_get(GhosttyFormatter formatter, GhosttyFormatterOption option, void* out)`
 	 */
-	readonly ghostty_formatter_get: (formatter: number, option: number, out: number) => number;
+	readonly ghostty_formatter_get: (
+		formatter: number,
+		option: GhosttyFormatterOption,
+		out: number,
+	) => GhosttyResult;
 
 	/**
 	 * Set a formatter option.
 	 *
 	 * C, in `ghostty/vt/formatter.h`: `GhosttyResult ghostty_formatter_set(GhosttyFormatter formatter, GhosttyFormatterOption option, const void* value)`
 	 */
-	readonly ghostty_formatter_set: (formatter: number, option: number, value: number) => number;
+	readonly ghostty_formatter_set: (
+		formatter: number,
+		option: GhosttyFormatterOption,
+		value: number,
+	) => GhosttyResult;
 
 	/**
 	 * Create a formatter for a terminal's active screen.
@@ -5153,7 +5150,7 @@ export interface GhosttyVtFunctions {
 		allocator: number,
 		formatter: number,
 		terminal: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Free memory that was allocated by a libghostty-vt function.
@@ -5167,7 +5164,7 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/grid_ref.h`: `GhosttyResult ghostty_grid_ref_cell(const GhosttyGridRef*ref, GhosttyCell*out_cell)`
 	 */
-	readonly ghostty_grid_ref_cell: (ref: number, outCell: number) => number;
+	readonly ghostty_grid_ref_cell: (ref: number, outCell: number) => GhosttyResult;
 
 	/**
 	 * Get the grapheme cluster codepoints for the cell at the grid reference's position.
@@ -5179,7 +5176,7 @@ export interface GhosttyVtFunctions {
 		buf: number,
 		bufLen: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Get the hyperlink URI for the cell at the grid reference's position.
@@ -5191,21 +5188,21 @@ export interface GhosttyVtFunctions {
 		buf: number,
 		bufLen: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Get the row from a grid reference.
 	 *
 	 * C, in `ghostty/vt/grid_ref.h`: `GhosttyResult ghostty_grid_ref_row(const GhosttyGridRef*ref, GhosttyRow*out_row)`
 	 */
-	readonly ghostty_grid_ref_row: (ref: number, outRow: number) => number;
+	readonly ghostty_grid_ref_row: (ref: number, outRow: number) => GhosttyResult;
 
 	/**
 	 * Get the style of the cell at the grid reference's position.
 	 *
 	 * C, in `ghostty/vt/grid_ref.h`: `GhosttyResult ghostty_grid_ref_style(const GhosttyGridRef*ref, GhosttyStyle*out_style)`
 	 */
-	readonly ghostty_grid_ref_style: (ref: number, outStyle: number) => number;
+	readonly ghostty_grid_ref_style: (ref: number, outStyle: number) => GhosttyResult;
 
 	/**
 	 * Encode a key event into a terminal escape sequence.
@@ -5218,7 +5215,7 @@ export interface GhosttyVtFunctions {
 		buf: number,
 		bufLen: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Free a key encoder instance.
@@ -5232,21 +5229,28 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/key/encoder.h`: `GhosttyResult ghostty_key_encoder_new(const GhosttyAllocator*allocator, GhosttyKeyEncoder*encoder)`
 	 */
-	readonly ghostty_key_encoder_new: (allocator: number, encoder: number) => number;
+	readonly ghostty_key_encoder_new: (allocator: number, encoder: number) => GhosttyResult;
 
 	/**
 	 * Set an option on the key encoder.
 	 *
 	 * C, in `ghostty/vt/key/encoder.h`: `GhosttyResult ghostty_key_encoder_set(GhosttyKeyEncoder encoder, GhosttyKeyEncoderOption option, const void*value)`
 	 */
-	readonly ghostty_key_encoder_set: (encoder: number, option: number, value: number) => number;
+	readonly ghostty_key_encoder_set: (
+		encoder: number,
+		option: GhosttyKeyEncoderOption,
+		value: number,
+	) => GhosttyResult;
 
 	/**
 	 * Set encoder options from a terminal's current state.
 	 *
 	 * C, in `ghostty/vt/key/encoder.h`: `GhosttyResult ghostty_key_encoder_set_from_terminal(GhosttyKeyEncoder encoder, GhosttyTerminal terminal)`
 	 */
-	readonly ghostty_key_encoder_set_from_terminal: (encoder: number, terminal: number) => number;
+	readonly ghostty_key_encoder_set_from_terminal: (
+		encoder: number,
+		terminal: number,
+	) => GhosttyResult;
 
 	/**
 	 * Free a key event instance.
@@ -5260,7 +5264,7 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/key/event.h`: `GhosttyKeyAction ghostty_key_event_get_action(GhosttyKeyEvent event)`
 	 */
-	readonly ghostty_key_event_get_action: (event: number) => number;
+	readonly ghostty_key_event_get_action: (event: number) => GhosttyKeyAction;
 
 	/**
 	 * Get whether the key event is part of a composition sequence.
@@ -5281,7 +5285,7 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/key/event.h`: `GhosttyKey ghostty_key_event_get_key(GhosttyKeyEvent event)`
 	 */
-	readonly ghostty_key_event_get_key: (event: number) => number;
+	readonly ghostty_key_event_get_key: (event: number) => GhosttyKey;
 
 	/**
 	 * Get the modifier keys bitmask.
@@ -5311,56 +5315,62 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/key/event.h`: `GhosttyResult ghostty_key_event_new(const GhosttyAllocator*allocator, GhosttyKeyEvent*event)`
 	 */
-	readonly ghostty_key_event_new: (allocator: number, event: number) => number;
+	readonly ghostty_key_event_new: (allocator: number, event: number) => GhosttyResult;
 
 	/**
 	 * Set the key action (press, release, repeat).
 	 *
 	 * C, in `ghostty/vt/key/event.h`: `GhosttyResult ghostty_key_event_set_action(GhosttyKeyEvent event, GhosttyKeyAction action)`
 	 */
-	readonly ghostty_key_event_set_action: (event: number, action: number) => number;
+	readonly ghostty_key_event_set_action: (event: number, action: GhosttyKeyAction) => GhosttyResult;
 
 	/**
 	 * Set whether the key event is part of a composition sequence.
 	 *
 	 * C, in `ghostty/vt/key/event.h`: `GhosttyResult ghostty_key_event_set_composing(GhosttyKeyEvent event, bool composing)`
 	 */
-	readonly ghostty_key_event_set_composing: (event: number, composing: number) => number;
+	readonly ghostty_key_event_set_composing: (event: number, composing: number) => GhosttyResult;
 
 	/**
 	 * Set the consumed modifiers bitmask.
 	 *
 	 * C, in `ghostty/vt/key/event.h`: `GhosttyResult ghostty_key_event_set_consumed_mods(GhosttyKeyEvent event, GhosttyMods consumed_mods)`
 	 */
-	readonly ghostty_key_event_set_consumed_mods: (event: number, consumedMods: number) => number;
+	readonly ghostty_key_event_set_consumed_mods: (
+		event: number,
+		consumedMods: number,
+	) => GhosttyResult;
 
 	/**
 	 * Set the physical key code.
 	 *
 	 * C, in `ghostty/vt/key/event.h`: `GhosttyResult ghostty_key_event_set_key(GhosttyKeyEvent event, GhosttyKey key)`
 	 */
-	readonly ghostty_key_event_set_key: (event: number, key: number) => number;
+	readonly ghostty_key_event_set_key: (event: number, key: GhosttyKey) => GhosttyResult;
 
 	/**
 	 * Set the modifier keys bitmask.
 	 *
 	 * C, in `ghostty/vt/key/event.h`: `GhosttyResult ghostty_key_event_set_mods(GhosttyKeyEvent event, GhosttyMods mods)`
 	 */
-	readonly ghostty_key_event_set_mods: (event: number, mods: number) => number;
+	readonly ghostty_key_event_set_mods: (event: number, mods: number) => GhosttyResult;
 
 	/**
 	 * Set the unshifted Unicode codepoint.
 	 *
 	 * C, in `ghostty/vt/key/event.h`: `GhosttyResult ghostty_key_event_set_unshifted_codepoint(GhosttyKeyEvent event, uint32_t codepoint)`
 	 */
-	readonly ghostty_key_event_set_unshifted_codepoint: (event: number, codepoint: number) => number;
+	readonly ghostty_key_event_set_unshifted_codepoint: (
+		event: number,
+		codepoint: number,
+	) => GhosttyResult;
 
 	/**
 	 * Set the UTF-8 text generated by the key for the current keyboard layout.
 	 *
 	 * C, in `ghostty/vt/key/event.h`: `GhosttyResult ghostty_key_event_set_utf8(GhosttyKeyEvent event, GhosttyString utf8)`
 	 */
-	readonly ghostty_key_event_set_utf8: (event: number, utf8: number) => number;
+	readonly ghostty_key_event_set_utf8: (event: number, utf8: number) => GhosttyResult;
 
 	/**
 	 * Advance playing animations and get the time of the next frame.
@@ -5371,14 +5381,18 @@ export interface GhosttyVtFunctions {
 		graphics: number,
 		nowMs: bigint,
 		nextMs: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Get data from a kitty graphics storage instance.
 	 *
 	 * C, in `ghostty/vt/kitty_graphics.h`: `GhosttyResult ghostty_kitty_graphics_get(GhosttyKittyGraphics graphics, GhosttyKittyGraphicsData data, void* out)`
 	 */
-	readonly ghostty_kitty_graphics_get: (graphics: number, data: number, out: number) => number;
+	readonly ghostty_kitty_graphics_get: (
+		graphics: number,
+		data: GhosttyKittyGraphicsData,
+		out: number,
+	) => GhosttyResult;
 
 	/**
 	 * Look up a Kitty graphics image by its image ID.
@@ -5392,7 +5406,11 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/kitty_graphics.h`: `GhosttyResult ghostty_kitty_graphics_image_get(GhosttyKittyGraphicsImage image, GhosttyKittyGraphicsImageData data, void* out)`
 	 */
-	readonly ghostty_kitty_graphics_image_get: (image: number, data: number, out: number) => number;
+	readonly ghostty_kitty_graphics_image_get: (
+		image: number,
+		data: GhosttyKittyGraphicsImageData,
+		out: number,
+	) => GhosttyResult;
 
 	/**
 	 * Get multiple data fields from a Kitty graphics image in a single call.
@@ -5405,7 +5423,7 @@ export interface GhosttyVtFunctions {
 		keys: number,
 		values: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Get data from the current placement in a placement iterator.
@@ -5414,9 +5432,9 @@ export interface GhosttyVtFunctions {
 	 */
 	readonly ghostty_kitty_graphics_placement_get: (
 		iterator: number,
-		data: number,
+		data: GhosttyKittyGraphicsPlacementData,
 		out: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Get multiple data fields from the current placement in a single call.
@@ -5429,7 +5447,7 @@ export interface GhosttyVtFunctions {
 		keys: number,
 		values: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Compute the grid cell size of the current placement.
@@ -5442,7 +5460,7 @@ export interface GhosttyVtFunctions {
 		terminal: number,
 		outCols: number,
 		outRows: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Free a placement iterator.
@@ -5459,7 +5477,7 @@ export interface GhosttyVtFunctions {
 	readonly ghostty_kitty_graphics_placement_iterator_new: (
 		allocator: number,
 		outIterator: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Set an option on a placement iterator.
@@ -5468,9 +5486,9 @@ export interface GhosttyVtFunctions {
 	 */
 	readonly ghostty_kitty_graphics_placement_iterator_set: (
 		iterator: number,
-		option: number,
+		option: GhosttyKittyGraphicsPlacementIteratorOption,
 		value: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Advance the placement iterator to the next placement.
@@ -5490,7 +5508,7 @@ export interface GhosttyVtFunctions {
 		terminal: number,
 		outWidth: number,
 		outHeight: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Compute the grid rectangle occupied by the current placement.
@@ -5502,7 +5520,7 @@ export interface GhosttyVtFunctions {
 		image: number,
 		terminal: number,
 		outSelection: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Get all of the geometry of the current placement in one call.
@@ -5514,7 +5532,7 @@ export interface GhosttyVtFunctions {
 		image: number,
 		terminal: number,
 		outInfo: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Get the resolved source rectangle for the current placement.
@@ -5528,7 +5546,7 @@ export interface GhosttyVtFunctions {
 		outY: number,
 		outWidth: number,
 		outHeight: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Get the top-left cell of the current placement, relative to the viewport.
@@ -5541,7 +5559,7 @@ export interface GhosttyVtFunctions {
 		terminal: number,
 		outCol: number,
 		outRow: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Encode a DECRPM (DEC Private Mode Report) response sequence.
@@ -5550,11 +5568,11 @@ export interface GhosttyVtFunctions {
 	 */
 	readonly ghostty_mode_report_encode: (
 		mode: number,
-		state: number,
+		state: GhosttyModeReportState,
 		buf: number,
 		bufLen: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Encode a mouse event into a terminal escape sequence.
@@ -5567,7 +5585,7 @@ export interface GhosttyVtFunctions {
 		buf: number,
 		bufLen: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Free a mouse encoder instance.
@@ -5581,35 +5599,42 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/mouse/encoder.h`: `GhosttyResult ghostty_mouse_encoder_new(const GhosttyAllocator*allocator, GhosttyMouseEncoder*encoder)`
 	 */
-	readonly ghostty_mouse_encoder_new: (allocator: number, encoder: number) => number;
+	readonly ghostty_mouse_encoder_new: (allocator: number, encoder: number) => GhosttyResult;
 
 	/**
 	 * Reset internal encoder state.
 	 *
 	 * C, in `ghostty/vt/mouse/encoder.h`: `GhosttyResult ghostty_mouse_encoder_reset(GhosttyMouseEncoder encoder)`
 	 */
-	readonly ghostty_mouse_encoder_reset: (encoder: number) => number;
+	readonly ghostty_mouse_encoder_reset: (encoder: number) => GhosttyResult;
 
 	/**
 	 * Set an option on the mouse encoder.
 	 *
 	 * C, in `ghostty/vt/mouse/encoder.h`: `GhosttyResult ghostty_mouse_encoder_set(GhosttyMouseEncoder encoder, GhosttyMouseEncoderOption option, const void*value)`
 	 */
-	readonly ghostty_mouse_encoder_set: (encoder: number, option: number, value: number) => number;
+	readonly ghostty_mouse_encoder_set: (
+		encoder: number,
+		option: GhosttyMouseEncoderOption,
+		value: number,
+	) => GhosttyResult;
 
 	/**
 	 * Set encoder options from a terminal's current state.
 	 *
 	 * C, in `ghostty/vt/mouse/encoder.h`: `GhosttyResult ghostty_mouse_encoder_set_from_terminal(GhosttyMouseEncoder encoder, GhosttyTerminal terminal)`
 	 */
-	readonly ghostty_mouse_encoder_set_from_terminal: (encoder: number, terminal: number) => number;
+	readonly ghostty_mouse_encoder_set_from_terminal: (
+		encoder: number,
+		terminal: number,
+	) => GhosttyResult;
 
 	/**
 	 * Clear the event button.
 	 *
 	 * C, in `ghostty/vt/mouse/event.h`: `GhosttyResult ghostty_mouse_event_clear_button(GhosttyMouseEvent event)`
 	 */
-	readonly ghostty_mouse_event_clear_button: (event: number) => number;
+	readonly ghostty_mouse_event_clear_button: (event: number) => GhosttyResult;
 
 	/**
 	 * Free a mouse event instance.
@@ -5623,14 +5648,14 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/mouse/event.h`: `GhosttyMouseAction ghostty_mouse_event_get_action(GhosttyMouseEvent event)`
 	 */
-	readonly ghostty_mouse_event_get_action: (event: number) => number;
+	readonly ghostty_mouse_event_get_action: (event: number) => GhosttyMouseAction;
 
 	/**
 	 * Get the event button.
 	 *
 	 * C, in `ghostty/vt/mouse/event.h`: `GhosttyResult ghostty_mouse_event_get_button(GhosttyMouseEvent event, GhosttyMouseButton*out_button)`
 	 */
-	readonly ghostty_mouse_event_get_button: (event: number, outButton: number) => number;
+	readonly ghostty_mouse_event_get_button: (event: number, outButton: number) => GhosttyResult;
 
 	/**
 	 * Get keyboard modifiers held during the event.
@@ -5653,49 +5678,59 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/mouse/event.h`: `GhosttyResult ghostty_mouse_event_new(const GhosttyAllocator*allocator, GhosttyMouseEvent*event)`
 	 */
-	readonly ghostty_mouse_event_new: (allocator: number, event: number) => number;
+	readonly ghostty_mouse_event_new: (allocator: number, event: number) => GhosttyResult;
 
 	/**
 	 * Set the event action.
 	 *
 	 * C, in `ghostty/vt/mouse/event.h`: `GhosttyResult ghostty_mouse_event_set_action(GhosttyMouseEvent event, GhosttyMouseAction action)`
 	 */
-	readonly ghostty_mouse_event_set_action: (event: number, action: number) => number;
+	readonly ghostty_mouse_event_set_action: (
+		event: number,
+		action: GhosttyMouseAction,
+	) => GhosttyResult;
 
 	/**
 	 * Set the event button.
 	 *
 	 * C, in `ghostty/vt/mouse/event.h`: `GhosttyResult ghostty_mouse_event_set_button(GhosttyMouseEvent event, GhosttyMouseButton button)`
 	 */
-	readonly ghostty_mouse_event_set_button: (event: number, button: number) => number;
+	readonly ghostty_mouse_event_set_button: (
+		event: number,
+		button: GhosttyMouseButton,
+	) => GhosttyResult;
 
 	/**
 	 * Set keyboard modifiers held during the event.
 	 *
 	 * C, in `ghostty/vt/mouse/event.h`: `GhosttyResult ghostty_mouse_event_set_mods(GhosttyMouseEvent event, GhosttyMods mods)`
 	 */
-	readonly ghostty_mouse_event_set_mods: (event: number, mods: number) => number;
+	readonly ghostty_mouse_event_set_mods: (event: number, mods: number) => GhosttyResult;
 
 	/**
 	 * Set the event position in surface-space pixels.
 	 *
 	 * C, in `ghostty/vt/mouse/event.h`: `GhosttyResult ghostty_mouse_event_set_position(GhosttyMouseEvent event, GhosttyMousePosition position)`
 	 */
-	readonly ghostty_mouse_event_set_position: (event: number, position: number) => number;
+	readonly ghostty_mouse_event_set_position: (event: number, position: number) => GhosttyResult;
 
 	/**
 	 * Extract data from an OSC command.
 	 *
 	 * C, in `ghostty/vt/osc.h`: `GhosttyResult ghostty_osc_command_data(GhosttyOscCommand command, GhosttyOscCommandData data, void*out)`
 	 */
-	readonly ghostty_osc_command_data: (command: number, data: number, out: number) => number;
+	readonly ghostty_osc_command_data: (
+		command: number,
+		data: GhosttyOscCommandData,
+		out: number,
+	) => GhosttyResult;
 
 	/**
 	 * Get the type of an OSC command.
 	 *
 	 * C, in `ghostty/vt/osc.h`: `GhosttyOscCommandType ghostty_osc_command_type(GhosttyOscCommand command)`
 	 */
-	readonly ghostty_osc_command_type: (command: number) => number;
+	readonly ghostty_osc_command_type: (command: number) => GhosttyOscCommandType;
 
 	/**
 	 * Finalize OSC parsing and retrieve the parsed command.
@@ -5716,7 +5751,7 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/osc.h`: `GhosttyResult ghostty_osc_new(const GhosttyAllocator*allocator, GhosttyOscParser*parser)`
 	 */
-	readonly ghostty_osc_new: (allocator: number, parser: number) => number;
+	readonly ghostty_osc_new: (allocator: number, parser: number) => GhosttyResult;
 
 	/**
 	 * Parse the next byte in an OSC sequence.
@@ -5737,7 +5772,11 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/osc.h`: `GhosttyResult ghostty_osc_set(GhosttyOscParser parser, GhosttyOscOption option, const void* value)`
 	 */
-	readonly ghostty_osc_set: (parser: number, option: number, value: number) => number;
+	readonly ghostty_osc_set: (
+		parser: number,
+		option: GhosttyOscOption,
+		value: number,
+	) => GhosttyResult;
 
 	/**
 	 * Encode paste data for writing to the terminal pty.
@@ -5751,7 +5790,7 @@ export interface GhosttyVtFunctions {
 		buf: number,
 		bufLen: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Check if paste data is safe to paste into the terminal.
@@ -5765,21 +5804,21 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/render.h`: `GhosttyResult ghostty_render_state_begin_update(GhosttyRenderState state, GhosttyTerminal terminal)`
 	 */
-	readonly ghostty_render_state_begin_update: (state: number, terminal: number) => number;
+	readonly ghostty_render_state_begin_update: (state: number, terminal: number) => GhosttyResult;
 
 	/**
 	 * Mark all dirty render-state data as consumed.
 	 *
 	 * C, in `ghostty/vt/render.h`: `GhosttyResult ghostty_render_state_clean(GhosttyRenderState state)`
 	 */
-	readonly ghostty_render_state_clean: (state: number) => number;
+	readonly ghostty_render_state_clean: (state: number) => GhosttyResult;
 
 	/**
 	 * Complete a prior ghostty_render_state_begin_update call by performing any deferred work.
 	 *
 	 * C, in `ghostty/vt/render.h`: `GhosttyResult ghostty_render_state_end_update(GhosttyRenderState state)`
 	 */
-	readonly ghostty_render_state_end_update: (state: number) => number;
+	readonly ghostty_render_state_end_update: (state: number) => GhosttyResult;
 
 	/**
 	 * Free a render state instance.
@@ -5793,7 +5832,11 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/render.h`: `GhosttyResult ghostty_render_state_get(GhosttyRenderState state, GhosttyRenderStateData data, void* out)`
 	 */
-	readonly ghostty_render_state_get: (state: number, data: number, out: number) => number;
+	readonly ghostty_render_state_get: (
+		state: number,
+		data: GhosttyRenderStateData,
+		out: number,
+	) => GhosttyResult;
 
 	/**
 	 * Get multiple data fields from a render state in a single call.
@@ -5806,14 +5849,18 @@ export interface GhosttyVtFunctions {
 		keys: number,
 		values: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Read one value from the current placement of an image iterator.
 	 *
 	 * C, in `ghostty/vt/render.h`: `GhosttyResult ghostty_render_state_image_get(GhosttyRenderStateImageIterator iterator, GhosttyRenderStateImageData data, void* out)`
 	 */
-	readonly ghostty_render_state_image_get: (iterator: number, data: number, out: number) => number;
+	readonly ghostty_render_state_image_get: (
+		iterator: number,
+		data: GhosttyRenderStateImageData,
+		out: number,
+	) => GhosttyResult;
 
 	/**
 	 * Read several values from the current placement of an image iterator in one call.
@@ -5826,7 +5873,7 @@ export interface GhosttyVtFunctions {
 		keys: number,
 		values: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Free an image iterator.
@@ -5843,7 +5890,7 @@ export interface GhosttyVtFunctions {
 	readonly ghostty_render_state_image_iterator_new: (
 		allocator: number,
 		outIterator: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Move an image iterator to the next image placement.
@@ -5857,7 +5904,7 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/render.h`: `GhosttyResult ghostty_render_state_new(const GhosttyAllocator* allocator, GhosttyRenderState* state)`
 	 */
-	readonly ghostty_render_state_new: (allocator: number, state: number) => number;
+	readonly ghostty_render_state_new: (allocator: number, state: number) => GhosttyResult;
 
 	/**
 	 * Free a row cells instance.
@@ -5871,7 +5918,11 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/render.h`: `GhosttyResult ghostty_render_state_row_cells_get(GhosttyRenderStateRowCells cells, GhosttyRenderStateRowCellsData data, void* out)`
 	 */
-	readonly ghostty_render_state_row_cells_get: (cells: number, data: number, out: number) => number;
+	readonly ghostty_render_state_row_cells_get: (
+		cells: number,
+		data: GhosttyRenderStateRowCellsData,
+		out: number,
+	) => GhosttyResult;
 
 	/**
 	 * Get multiple data fields from the current cell in a single call.
@@ -5884,14 +5935,17 @@ export interface GhosttyVtFunctions {
 		keys: number,
 		values: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Create a new row cells instance.
 	 *
 	 * C, in `ghostty/vt/render.h`: `GhosttyResult ghostty_render_state_row_cells_new(const GhosttyAllocator* allocator, GhosttyRenderStateRowCells* out_cells)`
 	 */
-	readonly ghostty_render_state_row_cells_new: (allocator: number, outCells: number) => number;
+	readonly ghostty_render_state_row_cells_new: (
+		allocator: number,
+		outCells: number,
+	) => GhosttyResult;
 
 	/**
 	 * Move a render-state row cells iterator to the next cell.
@@ -5905,14 +5959,18 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/render.h`: `GhosttyResult ghostty_render_state_row_cells_select(GhosttyRenderStateRowCells cells, uint16_t x)`
 	 */
-	readonly ghostty_render_state_row_cells_select: (cells: number, x: number) => number;
+	readonly ghostty_render_state_row_cells_select: (cells: number, x: number) => GhosttyResult;
 
 	/**
 	 * Get a value from the current row in a render-state row iterator.
 	 *
 	 * C, in `ghostty/vt/render.h`: `GhosttyResult ghostty_render_state_row_get(GhosttyRenderStateRowIterator iterator, GhosttyRenderStateRowData data, void* out)`
 	 */
-	readonly ghostty_render_state_row_get: (iterator: number, data: number, out: number) => number;
+	readonly ghostty_render_state_row_get: (
+		iterator: number,
+		data: GhosttyRenderStateRowData,
+		out: number,
+	) => GhosttyResult;
 
 	/**
 	 * Get multiple data fields from the current row in a single call.
@@ -5925,7 +5983,7 @@ export interface GhosttyVtFunctions {
 		keys: number,
 		values: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Free a render-state row iterator.
@@ -5942,7 +6000,7 @@ export interface GhosttyVtFunctions {
 	readonly ghostty_render_state_row_iterator_new: (
 		allocator: number,
 		outIterator: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Move a render-state row iterator to the next row.
@@ -5965,30 +6023,34 @@ export interface GhosttyVtFunctions {
 	 */
 	readonly ghostty_render_state_row_set: (
 		iterator: number,
-		option: number,
+		option: GhosttyRenderStateRowOption,
 		value: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Set an option on a render state.
 	 *
 	 * C, in `ghostty/vt/render.h`: `GhosttyResult ghostty_render_state_set(GhosttyRenderState state, GhosttyRenderStateOption option, const void* value)`
 	 */
-	readonly ghostty_render_state_set: (state: number, option: number, value: number) => number;
+	readonly ghostty_render_state_set: (
+		state: number,
+		option: GhosttyRenderStateOption,
+		value: number,
+	) => GhosttyResult;
 
 	/**
 	 * Update a render state instance from a terminal.
 	 *
 	 * C, in `ghostty/vt/render.h`: `GhosttyResult ghostty_render_state_update(GhosttyRenderState state, GhosttyTerminal terminal)`
 	 */
-	readonly ghostty_render_state_update: (state: number, terminal: number) => number;
+	readonly ghostty_render_state_update: (state: number, terminal: number) => GhosttyResult;
 
 	/**
 	 * Get data from a row.
 	 *
 	 * C, in `ghostty/vt/screen.h`: `GhosttyResult ghostty_row_get(GhosttyRow row, GhosttyRowData data, void*out)`
 	 */
-	readonly ghostty_row_get: (row: bigint, data: number, out: number) => number;
+	readonly ghostty_row_get: (row: bigint, data: GhosttyRowData, out: number) => GhosttyResult;
 
 	/**
 	 * Get multiple data fields from a row in a single call.
@@ -6001,14 +6063,14 @@ export interface GhosttyVtFunctions {
 		keys: number,
 		values: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Read the terminal to update the search.
 	 *
 	 * C, in `ghostty/vt/search.h`: `GhosttyResult ghostty_search_feed(GhosttySearch search)`
 	 */
-	readonly ghostty_search_feed: (search: number) => number;
+	readonly ghostty_search_feed: (search: number) => GhosttyResult;
 
 	/**
 	 * Free a search.
@@ -6022,7 +6084,11 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/search.h`: `GhosttyResult ghostty_search_get(GhosttySearch search, GhosttySearchData data, void* value)`
 	 */
-	readonly ghostty_search_get: (search: number, data: number, value: number) => number;
+	readonly ghostty_search_get: (
+		search: number,
+		data: GhosttySearchData,
+		value: number,
+	) => GhosttyResult;
 
 	/**
 	 * Read multiple data fields from a search in a single call.
@@ -6035,49 +6101,57 @@ export interface GhosttyVtFunctions {
 		keys: number,
 		values: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Create a search bound to a terminal.
 	 *
 	 * C, in `ghostty/vt/search.h`: `GhosttyResult ghostty_search_new(const GhosttyAllocator* allocator, GhosttySearch* out_search, GhosttyTerminal terminal)`
 	 */
-	readonly ghostty_search_new: (allocator: number, outSearch: number, terminal: number) => number;
+	readonly ghostty_search_new: (
+		allocator: number,
+		outSearch: number,
+		terminal: number,
+	) => GhosttyResult;
 
 	/**
 	 * Feed and tick until the search is caught up with the terminal.
 	 *
 	 * C, in `ghostty/vt/search.h`: `GhosttyResult ghostty_search_run(GhosttySearch search)`
 	 */
-	readonly ghostty_search_run: (search: number) => number;
+	readonly ghostty_search_run: (search: number) => GhosttyResult;
 
 	/**
 	 * Select the next match, moving toward older content.
 	 *
 	 * C, in `ghostty/vt/search.h`: `GhosttyResult ghostty_search_select_next(GhosttySearch search)`
 	 */
-	readonly ghostty_search_select_next: (search: number) => number;
+	readonly ghostty_search_select_next: (search: number) => GhosttyResult;
 
 	/**
 	 * Select the previous match, moving toward newer content.
 	 *
 	 * C, in `ghostty/vt/search.h`: `GhosttyResult ghostty_search_select_prev(GhosttySearch search)`
 	 */
-	readonly ghostty_search_select_prev: (search: number) => number;
+	readonly ghostty_search_select_prev: (search: number) => GhosttyResult;
 
 	/**
 	 * Write an option to a search.
 	 *
 	 * C, in `ghostty/vt/search.h`: `GhosttyResult ghostty_search_set(GhosttySearch search, GhosttySearchOption option, const void* value)`
 	 */
-	readonly ghostty_search_set: (search: number, option: number, value: number) => number;
+	readonly ghostty_search_set: (
+		search: number,
+		option: GhosttySearchOption,
+		value: number,
+	) => GhosttyResult;
 
 	/**
 	 * Make a bounded amount of search progress.
 	 *
 	 * C, in `ghostty/vt/search.h`: `GhosttyResult ghostty_search_tick(GhosttySearch search, GhosttySearchStatus* out_status)`
 	 */
-	readonly ghostty_search_tick: (search: number, outStatus: number) => number;
+	readonly ghostty_search_tick: (search: number, outStatus: number) => GhosttyResult;
 
 	/**
 	 * Apply a selection gesture event and return the resulting selection snapshot.
@@ -6089,7 +6163,7 @@ export interface GhosttyVtFunctions {
 		terminal: number,
 		event: number,
 		outSelection: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Free a selection gesture event object.
@@ -6106,8 +6180,8 @@ export interface GhosttyVtFunctions {
 	readonly ghostty_selection_gesture_event_new: (
 		allocator: number,
 		outEvent: number,
-		type: number,
-	) => number;
+		type: GhosttySelectionGestureEventType,
+	) => GhosttyResult;
 
 	/**
 	 * Set or clear an option on a selection gesture event.
@@ -6116,9 +6190,9 @@ export interface GhosttyVtFunctions {
 	 */
 	readonly ghostty_selection_gesture_event_set: (
 		event: number,
-		option: number,
+		option: GhosttySelectionGestureEventOption,
 		value: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Free a selection gesture object.
@@ -6135,9 +6209,9 @@ export interface GhosttyVtFunctions {
 	readonly ghostty_selection_gesture_get: (
 		gesture: number,
 		terminal: number,
-		data: number,
+		data: GhosttySelectionGestureData,
 		value: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Read multiple data fields from a selection gesture in a single call.
@@ -6151,14 +6225,14 @@ export interface GhosttyVtFunctions {
 		keys: number,
 		values: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Create a selection gesture object.
 	 *
 	 * C, in `ghostty/vt/selection.h`: `GhosttyResult ghostty_selection_gesture_new(const GhosttyAllocator* allocator, GhosttySelectionGesture* out_gesture)`
 	 */
-	readonly ghostty_selection_gesture_new: (allocator: number, outGesture: number) => number;
+	readonly ghostty_selection_gesture_new: (allocator: number, outGesture: number) => GhosttyResult;
 
 	/**
 	 * Reset any active selection gesture state.
@@ -6172,7 +6246,7 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/sgr.h`: `GhosttySgrAttributeTag ghostty_sgr_attribute_tag(const GhosttySgrAttribute* attr)`
 	 */
-	readonly ghostty_sgr_attribute_tag: (attr: number) => number;
+	readonly ghostty_sgr_attribute_tag: (attr: number) => GhosttySgrAttributeTag;
 
 	/**
 	 * Get the value from an SGR attribute.
@@ -6193,7 +6267,7 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/sgr.h`: `GhosttyResult ghostty_sgr_new(const GhosttyAllocator* allocator, GhosttySgrParser* parser)`
 	 */
-	readonly ghostty_sgr_new: (allocator: number, parser: number) => number;
+	readonly ghostty_sgr_new: (allocator: number, parser: number) => GhosttyResult;
 
 	/**
 	 * Get the next SGR attribute.
@@ -6219,7 +6293,7 @@ export interface GhosttyVtFunctions {
 		params: number,
 		separators: number,
 		len: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Get the full parameter list from an unknown SGR attribute.
@@ -6241,12 +6315,12 @@ export interface GhosttyVtFunctions {
 	 * C, in `ghostty/vt/size_report.h`: `GhosttyResult ghostty_size_report_encode(GhosttySizeReportStyle style, const GhosttySizeReportSize* size, uint8_t* buf, size_t buf_len, size_t* out_written)`
 	 */
 	readonly ghostty_size_report_encode: (
-		style: number,
+		style: GhosttySizeReportStyle,
 		size: number,
 		buf: number,
 		bufLen: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Initialize a sized struct at runtime.
@@ -6260,7 +6334,7 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/snapshot.h`: `GhosttyResult ghostty_snapshot_decoder_decode(GhosttySnapshotDecoder decoder, GhosttyTerminal* terminal)`
 	 */
-	readonly ghostty_snapshot_decoder_decode: (decoder: number, terminal: number) => number;
+	readonly ghostty_snapshot_decoder_decode: (decoder: number, terminal: number) => GhosttyResult;
 
 	/**
 	 * Free a snapshot decoder.
@@ -6274,7 +6348,11 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/snapshot.h`: `GhosttyResult ghostty_snapshot_decoder_get(GhosttySnapshotDecoder decoder, GhosttySnapshotDecoderData data, void* out)`
 	 */
-	readonly ghostty_snapshot_decoder_get: (decoder: number, data: number, out: number) => number;
+	readonly ghostty_snapshot_decoder_get: (
+		decoder: number,
+		data: GhosttySnapshotDecoderData,
+		out: number,
+	) => GhosttyResult;
 
 	/**
 	 * Get multiple snapshot decoder data fields in a single call.
@@ -6287,7 +6365,7 @@ export interface GhosttyVtFunctions {
 		keys: number,
 		values: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Create a snapshot decoder that reads from a caller-provided reader.
@@ -6298,7 +6376,7 @@ export interface GhosttyVtFunctions {
 		allocator: number,
 		decoder: number,
 		reader: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Create a snapshot decoder over a borrowed byte buffer.
@@ -6310,35 +6388,39 @@ export interface GhosttyVtFunctions {
 		decoder: number,
 		ptr: number,
 		len: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Decode one history page, or the pixels of one Kitty graphics image, into the terminal returned by READY.
 	 *
 	 * C, in `ghostty/vt/snapshot.h`: `GhosttyResult ghostty_snapshot_decoder_next(GhosttySnapshotDecoder decoder)`
 	 */
-	readonly ghostty_snapshot_decoder_next: (decoder: number) => number;
+	readonly ghostty_snapshot_decoder_next: (decoder: number) => GhosttyResult;
 
 	/**
 	 * Decode and validate the renderable snapshot prefix through READY.
 	 *
 	 * C, in `ghostty/vt/snapshot.h`: `GhosttyResult ghostty_snapshot_decoder_ready(GhosttySnapshotDecoder decoder, GhosttyTerminal* terminal)`
 	 */
-	readonly ghostty_snapshot_decoder_ready: (decoder: number, terminal: number) => number;
+	readonly ghostty_snapshot_decoder_ready: (decoder: number, terminal: number) => GhosttyResult;
 
 	/**
 	 * Set a snapshot decoder option.
 	 *
 	 * C, in `ghostty/vt/snapshot.h`: `GhosttyResult ghostty_snapshot_decoder_set(GhosttySnapshotDecoder decoder, GhosttySnapshotDecoderOption option, const void* value)`
 	 */
-	readonly ghostty_snapshot_decoder_set: (decoder: number, option: number, value: number) => number;
+	readonly ghostty_snapshot_decoder_set: (
+		decoder: number,
+		option: GhosttySnapshotDecoderOption,
+		value: number,
+	) => GhosttyResult;
 
 	/**
 	 * Encode a complete terminal snapshot to a writer.
 	 *
 	 * C, in `ghostty/vt/snapshot.h`: `GhosttyResult ghostty_snapshot_encode(GhosttyTerminal terminal, GhosttyWriter writer)`
 	 */
-	readonly ghostty_snapshot_encode: (terminal: number, writer: number) => number;
+	readonly ghostty_snapshot_encode: (terminal: number, writer: number) => GhosttyResult;
 
 	/**
 	 * Encode a complete terminal snapshot to an allocated buffer.
@@ -6350,7 +6432,7 @@ export interface GhosttyVtFunctions {
 		allocator: number,
 		outPtr: number,
 		outLen: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Encode a complete terminal snapshot to a caller-provided buffer.
@@ -6362,7 +6444,7 @@ export interface GhosttyVtFunctions {
 		buf: number,
 		bufLen: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Get the default style.
@@ -6385,7 +6467,7 @@ export interface GhosttyVtFunctions {
 	 */
 	readonly ghostty_sys_log_stderr: (
 		userdata: number,
-		level: number,
+		level: GhosttySysLogLevel,
 		scope: number,
 		scopeLen: number,
 		message: number,
@@ -6397,21 +6479,28 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/sys.h`: `GhosttyResult ghostty_sys_set(GhosttySysOption option, const void* value)`
 	 */
-	readonly ghostty_sys_set: (option: number, value: number) => number;
+	readonly ghostty_sys_set: (option: GhosttySysOption, value: number) => GhosttyResult;
 
 	/**
 	 * Compress eligible terminal scrollback.
 	 *
 	 * C, in `ghostty/vt/terminal.h`: `GhosttyResult ghostty_terminal_compress(GhosttyTerminal terminal, GhosttyTerminalCompressionMode mode, GhosttyTerminalCompressionResult* out_result)`
 	 */
-	readonly ghostty_terminal_compress: (terminal: number, mode: number, outResult: number) => number;
+	readonly ghostty_terminal_compress: (
+		terminal: number,
+		mode: GhosttyTerminalCompressionMode,
+		outResult: number,
+	) => GhosttyResult;
 
 	/**
 	 * Return the current compression activity token.
 	 *
 	 * C, in `ghostty/vt/terminal.h`: `GhosttyResult ghostty_terminal_compression_activity(GhosttyTerminal terminal, uint64_t* out_activity)`
 	 */
-	readonly ghostty_terminal_compression_activity: (terminal: number, outActivity: number) => number;
+	readonly ghostty_terminal_compression_activity: (
+		terminal: number,
+		outActivity: number,
+	) => GhosttyResult;
 
 	/**
 	 * Return an allocated copy of the terminal's replay-safe VT continuation.
@@ -6423,7 +6512,7 @@ export interface GhosttyVtFunctions {
 		allocator: number,
 		outPtr: number,
 		outLen: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Copy the terminal's replay-safe VT continuation into a caller buffer.
@@ -6435,14 +6524,14 @@ export interface GhosttyVtFunctions {
 		buf: number,
 		bufLen: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Write the terminal's replay-safe VT continuation to a callback writer.
 	 *
 	 * C, in `ghostty/vt/terminal.h`: `GhosttyResult ghostty_terminal_continuation_write(GhosttyTerminal terminal, GhosttyWriter writer)`
 	 */
-	readonly ghostty_terminal_continuation_write: (terminal: number, writer: number) => number;
+	readonly ghostty_terminal_continuation_write: (terminal: number, writer: number) => GhosttyResult;
 
 	/**
 	 * Free a terminal instance.
@@ -6456,7 +6545,11 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/terminal.h`: `GhosttyResult ghostty_terminal_get(GhosttyTerminal terminal, GhosttyTerminalData data, void*out)`
 	 */
-	readonly ghostty_terminal_get: (terminal: number, data: number, out: number) => number;
+	readonly ghostty_terminal_get: (
+		terminal: number,
+		data: GhosttyTerminalData,
+		out: number,
+	) => GhosttyResult;
 
 	/**
 	 * Get multiple data fields from a terminal in a single call.
@@ -6469,14 +6562,18 @@ export interface GhosttyVtFunctions {
 		keys: number,
 		values: number,
 		outWritten: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Resolve a point in the terminal grid to a grid reference.
 	 *
 	 * C, in `ghostty/vt/terminal.h`: `GhosttyResult ghostty_terminal_grid_ref(GhosttyTerminal terminal, GhosttyPoint point, GhosttyGridRef*out_ref)`
 	 */
-	readonly ghostty_terminal_grid_ref: (terminal: number, point: number, outRef: number) => number;
+	readonly ghostty_terminal_grid_ref: (
+		terminal: number,
+		point: number,
+		outRef: number,
+	) => GhosttyResult;
 
 	/**
 	 * Create an owned tracked grid reference for a terminal point.
@@ -6487,7 +6584,7 @@ export interface GhosttyVtFunctions {
 		terminal: number,
 		point: number,
 		outRef: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Create a new terminal instance.
@@ -6499,14 +6596,18 @@ export interface GhosttyVtFunctions {
 		terminal: number,
 		cols: number,
 		rows: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Paste into the terminal according to its current state: a Kitty clipboard protocol paste event if mode 5522 is enabled and a clipboard_read callback is installed, otherwise the text framed per mode 2004. See @ref guide-input-paste for the full behavior. Output streams through the write_pty callback in chunks. The viewport is not scrolled; that is up to you, as for key input.
 	 *
 	 * C, in `ghostty/vt/paste.h`: `GhosttyResult ghostty_terminal_paste(GhosttyTerminal terminal, const GhosttyPaste* paste, bool* out_pasted)`
 	 */
-	readonly ghostty_terminal_paste: (terminal: number, paste: number, outPasted: number) => number;
+	readonly ghostty_terminal_paste: (
+		terminal: number,
+		paste: number,
+		outPasted: number,
+	) => GhosttyResult;
 
 	/**
 	 * Convert a grid reference back to a point in the given coordinate system.
@@ -6516,9 +6617,9 @@ export interface GhosttyVtFunctions {
 	readonly ghostty_terminal_point_from_grid_ref: (
 		terminal: number,
 		ref: number,
-		tag: number,
+		tag: GhosttyPointTag,
 		out: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Perform a full reset of the terminal (RIS).
@@ -6538,21 +6639,21 @@ export interface GhosttyVtFunctions {
 		rows: number,
 		cellWidthPx: number,
 		cellHeightPx: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Scroll the terminal viewport.
 	 *
 	 * C, in `ghostty/vt/terminal.h`: `GhosttyResult ghostty_terminal_scroll_viewport(GhosttyTerminal terminal, GhosttyTerminalScrollViewport behavior)`
 	 */
-	readonly ghostty_terminal_scroll_viewport: (terminal: number, behavior: number) => number;
+	readonly ghostty_terminal_scroll_viewport: (terminal: number, behavior: number) => GhosttyResult;
 
 	/**
 	 * Derive a selection snapshot covering all selectable terminal content.
 	 *
 	 * C, in `ghostty/vt/selection.h`: `GhosttyResult ghostty_terminal_select_all(GhosttyTerminal terminal, GhosttySelection* out_selection)`
 	 */
-	readonly ghostty_terminal_select_all: (terminal: number, outSelection: number) => number;
+	readonly ghostty_terminal_select_all: (terminal: number, outSelection: number) => GhosttyResult;
 
 	/**
 	 * Derive a line selection snapshot from a terminal grid reference.
@@ -6563,7 +6664,7 @@ export interface GhosttyVtFunctions {
 		terminal: number,
 		options: number,
 		outSelection: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Derive a command-output selection snapshot from a terminal grid reference.
@@ -6574,7 +6675,7 @@ export interface GhosttyVtFunctions {
 		terminal: number,
 		ref: number,
 		outSelection: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Derive a word selection snapshot from a terminal grid reference.
@@ -6585,7 +6686,7 @@ export interface GhosttyVtFunctions {
 		terminal: number,
 		options: number,
 		outSelection: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Derive the nearest word selection snapshot between two terminal grid refs.
@@ -6596,7 +6697,7 @@ export interface GhosttyVtFunctions {
 		terminal: number,
 		options: number,
 		outSelection: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Adjust a selection snapshot using terminal selection semantics.
@@ -6606,8 +6707,8 @@ export interface GhosttyVtFunctions {
 	readonly ghostty_terminal_selection_adjust: (
 		terminal: number,
 		selection: number,
-		adjustment: number,
-	) => number;
+		adjustment: GhosttySelectionAdjust,
+	) => GhosttyResult;
 
 	/**
 	 * Test whether a terminal point is inside a selection snapshot.
@@ -6619,7 +6720,7 @@ export interface GhosttyVtFunctions {
 		selection: number,
 		point: number,
 		outContains: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Test whether two selection snapshots are equal.
@@ -6631,7 +6732,7 @@ export interface GhosttyVtFunctions {
 		a: number,
 		b: number,
 		outEqual: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Get the current endpoint ordering of a selection snapshot.
@@ -6642,7 +6743,7 @@ export interface GhosttyVtFunctions {
 		terminal: number,
 		selection: number,
 		outOrder: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Return a selection snapshot with endpoints ordered as requested.
@@ -6652,16 +6753,20 @@ export interface GhosttyVtFunctions {
 	readonly ghostty_terminal_selection_ordered: (
 		terminal: number,
 		selection: number,
-		desired: number,
+		desired: GhosttySelectionOrder,
 		outSelection: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Set an option on the terminal.
 	 *
 	 * C, in `ghostty/vt/terminal.h`: `GhosttyResult ghostty_terminal_set(GhosttyTerminal terminal, GhosttyTerminalOption option, const void* value)`
 	 */
-	readonly ghostty_terminal_set: (terminal: number, option: number, value: number) => number;
+	readonly ghostty_terminal_set: (
+		terminal: number,
+		option: GhosttyTerminalOption,
+		value: number,
+	) => GhosttyResult;
 
 	/**
 	 * Write VT-encoded data to the terminal for processing.
@@ -6681,7 +6786,7 @@ export interface GhosttyVtFunctions {
 		len: number,
 		boundaries: number,
 		out: number,
-	) => number;
+	) => GhosttyResult;
 
 	/**
 	 * Free a tracked grid reference.
@@ -6702,21 +6807,29 @@ export interface GhosttyVtFunctions {
 	 *
 	 * C, in `ghostty/vt/grid_ref_tracked.h`: `GhosttyResult ghostty_tracked_grid_ref_point(GhosttyTrackedGridRef ref, GhosttyPointTag tag, GhosttyPointCoordinate*out_point)`
 	 */
-	readonly ghostty_tracked_grid_ref_point: (ref: number, tag: number, outPoint: number) => number;
+	readonly ghostty_tracked_grid_ref_point: (
+		ref: number,
+		tag: GhosttyPointTag,
+		outPoint: number,
+	) => GhosttyResult;
 
 	/**
 	 * Move an existing tracked grid reference to a new terminal point.
 	 *
 	 * C, in `ghostty/vt/grid_ref_tracked.h`: `GhosttyResult ghostty_tracked_grid_ref_set(GhosttyTrackedGridRef ref, GhosttyTerminal terminal, GhosttyPoint point)`
 	 */
-	readonly ghostty_tracked_grid_ref_set: (ref: number, terminal: number, point: number) => number;
+	readonly ghostty_tracked_grid_ref_set: (
+		ref: number,
+		terminal: number,
+		point: number,
+	) => GhosttyResult;
 
 	/**
 	 * Snapshot a tracked grid reference into a regular GhosttyGridRef.
 	 *
 	 * C, in `ghostty/vt/grid_ref_tracked.h`: `GhosttyResult ghostty_tracked_grid_ref_snapshot(GhosttyTrackedGridRef ref, GhosttyGridRef*out_ref)`
 	 */
-	readonly ghostty_tracked_grid_ref_snapshot: (ref: number, outRef: number) => number;
+	readonly ghostty_tracked_grid_ref_snapshot: (ref: number, outRef: number) => GhosttyResult;
 
 	/**
 	 * Return the versioned libghostty-vt C type manifest for the current target.

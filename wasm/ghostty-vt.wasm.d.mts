@@ -2,6 +2,7 @@
 // GhosttyVtFunctions in the package's bindings documents each function.
 
 export declare const memory: WebAssembly.Memory;
+export declare const __stack_pointer: WebAssembly.Global;
 export declare const __indirect_function_table: WebAssembly.Table;
 export declare const ghostty_alloc: (allocator: number, len: number) => number;
 export declare const ghostty_build_info: (data: number, out: number) => number;
