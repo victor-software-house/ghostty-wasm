@@ -1,6 +1,6 @@
 {
 	"name": "@victor-software-house/ghostty-wasm",
-	"version": "0.0.2",
+	"version": "0.0.3",
 	"description": "Official signed libghostty-vt WebAssembly binary and TypeScript ABI bindings",
 	"keywords": [
 		"ansi",

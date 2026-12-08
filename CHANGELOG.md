@@ -1,5 +1,10 @@
 # Changelog
 
+## @victor-software-house/ghostty-wasm [0.0.3](https://github.com/victor-software-house/ghostty-wasm/compare/v0.0.2...v0.0.3) - 2026-12-08
+
+- Add `./abi`, `./small`, and `./full` subpath exports plus `loadGhosttyVtSmall`.
+  Vite and other bundlers now emit only the wasm file a caller imports ([`77bee9b`](https://github.com/victor-software-house/ghostty-wasm/commit/77bee9b516f781c57d015e5cbaed1a1a6c8ae488)).
+
 ## @victor-software-house/ghostty-wasm [0.0.2](https://github.com/victor-software-house/ghostty-wasm/compare/v0.0.1...v0.0.2) - 2026-12-08
 
 - Move `wasmUrl` and `smallWasmUrl` into separate modules and add `instantiateGhosttyVt`.
