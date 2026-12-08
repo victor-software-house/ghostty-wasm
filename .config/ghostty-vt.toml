@@ -2,6 +2,9 @@
 
 [upstream]
 repository = "https://github.com/ghostty-org/ghostty"
+release_base_url = "https://release.files.ghostty.org/libghostty-vt"
+minisign_pubkey = "RWQlAjJC23149WL2sEpT/l0QKy7hMIFhYdQOFy0Z7z7PbneUgvlsnYcV"
+tag_prefix = "vt-"
 version = "1.0.2"
 tag = "vt-1.0.2"
 commit = "573c4a21e02311ae87844af26b6a7a179f82858e"
@@ -12,14 +15,18 @@ syntax_defines = ["GHOSTTY_API", "GHOSTTY_DEPRECATED", "GHOSTTY_ENUM_TYPED"]
 
 [[builds]]
 name = "default"
+upstream_template = "ghostty-vt-{version}.wasm"
 path = "wasm/ghostty-vt.wasm"
+minisig = "wasm/ghostty-vt.wasm.minisig"
 dts = "wasm/ghostty-vt.wasm.d.mts"
 sha256_const = "GHOSTTY_VT_SHA256"
 sha256 = "96b619798ad941835cb29326182a46fd68a0aa948ee13c1b16e9bae9d1c84031"
 
 [[builds]]
 name = "small"
+upstream_template = "ghostty-vt-{version}-small.wasm"
 path = "wasm/ghostty-vt-small.wasm"
+minisig = "wasm/ghostty-vt-small.wasm.minisig"
 dts = "wasm/ghostty-vt-small.wasm.d.mts"
 sha256_const = "GHOSTTY_VT_SMALL_SHA256"
 sha256 = "db63f0ed3525b5b562bdc80158bdca2bbdc1e978f8db5baf28d0db56b3fbdc2a"

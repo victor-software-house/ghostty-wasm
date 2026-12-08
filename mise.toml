@@ -31,6 +31,7 @@ node = "26.13.1"
 nu = "0.117.0"
 zig = "0.17.1"
 "aqua:bytecodealliance/wasm-tools" = "1.264.0"
+"aqua:jedisct1/minisign" = "0.12"
 "aqua:sourcemeta/jsonschema" = "17.3.3"
 # Direct packslip pin for ver (v0.10.0-rc.10), loaded lazily when
 # release:check or the release workflow invokes ver.
