@@ -440,6 +440,8 @@ export def write [--check] {
             if $actual != $build.sha256 {
                 error make {msg: $"($build.path) SHA-256 is ($actual), expected ($build.sha256) from .config/ghostty-vt.toml"}
             }
+            let sig = $root | path join $build.minisig
+            ^minisign -V -q -P $cfg.upstream.minisign_pubkey -m $file -x $sig
         }
         let wasm_paths = $cfg.builds | each {|b| $root | path join $b.path }
         let sigs = $wasm_paths | each {|w| read-wasm-signatures $w }

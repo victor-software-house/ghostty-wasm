@@ -1,0 +1,100 @@
+name: Upstream libghostty-vt sync
+
+# Daily check of upstream Ghostty `vt-*` tags.
+# When a newer signed release exists, this workflow downloads the official wasm
+# files and `.minisig` signatures from Ghostty.
+# It checks them with minisign, refreshes ABI bindings, runs `mise run verify`,
+# and opens or updates a PR with a changeset.
+
+on:
+  schedule:
+    # Daily at 07:23 UTC.
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Optional upstream X.Y.Z version to target (defaults to latest stable vt-* tag)
+        type: string
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+env:
+  MISE_ENV: ci
+
+jobs:
+  sync:
+    name: Check upstream libghostty-vt release
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Mint automation token
+        id: app_token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ secrets.CHANGESET_VERSION_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CHANGESET_VERSION_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ steps.app_token.outputs.token }}
+          persist-credentials: false
+
+      - name: Set up mise
+        uses: victor-software-house/actions/mise@27b77611aec03e547c2bc1582faa5df2c07ebcd9 # main, 2026-12-05
+        with:
+          mirror-url: ${{ secrets.RELEASE_MIRROR_URL }}
+          mirror-key: ${{ secrets.RELEASE_MIRROR_CI_KEY }}
+          version: 2026.12.4
+          cache: true
+
+      - name: Install toolchain
+        run: mise install --locked
+
+      - name: Check and bump upstream libghostty-vt
+        id: bump
+        env:
+          GHOSTTY_VT_TARGET_VERSION: ${{ inputs.version }}
+        run: mise run abi:bump
+
+      - name: Verify updated package
+        if: steps.bump.outputs.updated == 'true'
+        run: mise run verify
+
+      - name: Open or update upstream sync PR
+        if: steps.bump.outputs.updated == 'true'
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        with:
+          token: ${{ steps.app_token.outputs.token }}
+          branch: chore/upstream-libghostty-vt
+          base: main
+          delete-branch: true
+          author: vsh-changeset-version[bot] <vsh-changeset-version[bot]@users.noreply.github.com>
+          committer: vsh-changeset-version[bot] <vsh-changeset-version[bot]@users.noreply.github.com>
+          commit-message: "feat: update libghostty-vt to ${{ steps.bump.outputs.version }}"
+          title: "feat: update libghostty-vt to ${{ steps.bump.outputs.version }}"
+          body: |
+            ## Motivation
+
+            Upstream Ghostty published `libghostty-vt` `${{ steps.bump.outputs.version }}` (`${{ steps.bump.outputs.tag }}`).
+
+            ## Change
+
+            - Download official signed `ghostty-vt.wasm` and `ghostty-vt-small.wasm` plus their `.minisig` signatures from `release.files.ghostty.org`.
+            - Verify `SHA256SUMS.minisig`, both binary `.minisig` files, and SHA-256 checksums against Ghostty's pinned minisign key.
+            - Update `.config/ghostty-vt.toml`, `README.md`, `THIRD-PARTY-NOTICES.md`, generated ABI bindings in `src/generated/`, and `.wasm.d.mts` declarations.
+            - Add a Changesets fragment for `@victor-software-house/ghostty-wasm`.
+
+            ## Verification
+
+            - `mise run verify` passed after regenerating all bindings.
