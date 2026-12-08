@@ -14,11 +14,12 @@
 use emit.nu [render-modules, render-wasm-dts]
 
 const root = path self ../../..
-const upstream = 'https://github.com/ghostty-org/ghostty'
-const pinned_commits = {'vt-1.0.2': '573c4a21e02311ae87844af26b6a7a179f82858e'}
+const config_path = path self ../../../.config/ghostty-vt.toml
 const cache_root = path self ../../../.cache/libghostty-vt
-const builds = [wasm/ghostty-vt.wasm wasm/ghostty-vt-small.wasm]
-const syntax_defines = [GHOSTTY_API GHOSTTY_DEPRECATED GHOSTTY_ENUM_TYPED]
+
+def load-config []: nothing -> record {
+    open $config_path
+}
 
 # Exported wasm function signatures via Bytecode Alliance wasm-tools.
 def read-wasm-signatures [wasm: path]: nothing -> record {
@@ -54,13 +55,11 @@ def read-manifest [wasm: path, schema_path: path, scratch: path]: nothing -> rec
     $json | from json
 }
 
-# Fetch (or reuse cached) pinned upstream headers and types.schema.json for `tag`.
-def ensure-headers [tag: string, --force]: nothing -> path {
-    let expected = $pinned_commits | get --optional $tag
-    if $expected == null {
-        error make {msg: $"upstream tag ($tag) has no pinned commit in pinned_commits"}
-    }
-    let dest = $cache_root | path join $tag
+# Fetch (or reuse cached) commit-pinned upstream headers and schema declared in .config/ghostty-vt.toml.
+def ensure-headers [cfg: record, --force]: nothing -> path {
+    let tag = $cfg.upstream.tag
+    let expected = $cfg.upstream.commit
+    let dest = $cache_root | path join $"($tag)-($expected | str substring 0..11)"
     let ready = ($dest | path join types.schema.json | path exists) and ($dest | path join include ghostty vt.h | path exists)
     if $ready and (not $force) {
         return $dest
@@ -68,17 +67,17 @@ def ensure-headers [tag: string, --force]: nothing -> path {
     let scratch = mktemp --directory --tmpdir ghostty-vt-fetch.XXXXXX
     try {
         let clone = $scratch | path join ghostty
-        ^git -c advice.detachedHead=false clone --quiet --depth 1 --filter=blob:none --sparse --branch $tag $upstream $clone
+        ^git -c advice.detachedHead=false clone --quiet --depth 1 --filter=blob:none --sparse --branch $tag $cfg.upstream.repository $clone
         let rev = ^git -C $clone rev-parse HEAD | str trim
         if $rev != $expected {
-            error make {msg: $"upstream tag ($tag) resolved to ($rev), expected ($expected)"}
+            error make {msg: $"upstream tag ($tag) resolved to ($rev), expected ($expected) from .config/ghostty-vt.toml"}
         }
-        ^git -C $clone sparse-checkout set --no-cone /include/ghostty/ /src/terminal/c/types.schema.json
+        ^git -C $clone sparse-checkout set --no-cone /include/ghostty/ $"/($cfg.upstream.schema_path)"
         rm --recursive --force $dest
         mkdir ($dest | path join include ghostty)
         cp --recursive ($clone | path join include ghostty vt) ($dest | path join include ghostty)
         cp ($clone | path join include ghostty vt.h) ($dest | path join include ghostty)
-        cp ($clone | path join src terminal c types.schema.json) ($dest | path join types.schema.json)
+        cp ($clone | path join $cfg.upstream.schema_path) ($dest | path join types.schema.json)
     } finally {
         rm --recursive --force $scratch
     }
@@ -259,7 +258,7 @@ def read-clang-ast [include_dir: path]: nothing -> record {
 
 # Discover every `#define GHOSTTY_*` via `zig cc -target wasm32-freestanding -dD -E`
 # so Clang's own preprocessor resolves `#ifdef` branches and source file headers.
-def discover-defines [include_dir: path]: nothing -> record {
+def discover-defines [include_dir: path, syntax_defines: list<string>]: nothing -> record {
     let lines = (
         ^zig cc
         -target wasm32-freestanding
@@ -423,65 +422,54 @@ def bind-functions [signatures: record, ast_fns: record, enums: list<string>]: n
     }
 }
 
-# Refresh cached upstream headers and types.schema.json from upstream Ghostty tag.
+# Refresh cached upstream headers and types.schema.json from .config/ghostty-vt.toml.
 export def refresh [] {
-    let fast = $root | path join ($builds | first)
-    let script = '
-        const bytes = await Bun.file(process.argv[1]).bytes();
-        const { instance } = await WebAssembly.instantiate(bytes, { env: { log: () => {} } });
-        const ptr = instance.exports.ghostty_type_json();
-        const heap = new Uint8Array(instance.exports.memory.buffer);
-        const manifest = JSON.parse(new TextDecoder().decode(heap.subarray(ptr, heap.indexOf(0, ptr))));
-        process.stdout.write(manifest.library_version);
-    '
-    let version = ^bun -e $script $fast
-    let tag = $"vt-($version)"
-    let dest = ensure-headers $tag --force
-    print $"✔ refreshed ($dest) from ($tag)"
+    let cfg = load-config
+    let dest = ensure-headers $cfg --force
+    print $"✔ refreshed ($dest) from ($cfg.upstream.tag)@($cfg.upstream.commit | str substring 0..11)"
 }
 
 # Generate all split binding modules and wasm declaration files (or check freshness).
 export def write [--check] {
+    let cfg = load-config
     let scratch = mktemp --directory --tmpdir ghostty-vt-abi.XXXXXX
     try {
-        let wasm_paths = $builds | each {|b| $root | path join $b }
+        for build in $cfg.builds {
+            let file = $root | path join $build.path
+            let actual = open --raw $file | hash sha256
+            if $actual != $build.sha256 {
+                error make {msg: $"($build.path) SHA-256 is ($actual), expected ($build.sha256) from .config/ghostty-vt.toml"}
+            }
+        }
+        let wasm_paths = $cfg.builds | each {|b| $root | path join $b.path }
         let sigs = $wasm_paths | each {|w| read-wasm-signatures $w }
         if ($sigs | uniq | length) != 1 {
-            error make {msg: $"($builds | str join ' and ') export different functions"}
+            error make {msg: $"($cfg.builds.path | str join ' and ') export different functions"}
         }
-        let version_script = '
-            const bytes = await Bun.file(process.argv[1]).bytes();
-            const { instance } = await WebAssembly.instantiate(bytes, { env: { log: () => {} } });
-            const ptr = instance.exports.ghostty_type_json();
-            const heap = new Uint8Array(instance.exports.memory.buffer);
-            const manifest = JSON.parse(new TextDecoder().decode(heap.subarray(ptr, heap.indexOf(0, ptr))));
-            process.stdout.write(manifest.library_version);
-        '
-        let version = ^bun -e $version_script ($wasm_paths | first)
-        let header_dir = ensure-headers $"vt-($version)"
+        let header_dir = ensure-headers $cfg
         let schema_path = $header_dir | path join types.schema.json
         let manifests = $wasm_paths | each {|w| read-manifest $w $schema_path $scratch }
         if ($manifests | uniq | length) != 1 {
-            error make {msg: $"($builds | str join ' and ') report different type manifests"}
+            error make {msg: $"($cfg.builds.path | str join ' and ') report different type manifests"}
         }
         let manifest = $manifests | first
+        if $manifest.library_version != $cfg.upstream.version {
+            error make {msg: $"wasm library_version is ($manifest.library_version), expected ($cfg.upstream.version) from .config/ghostty-vt.toml"}
+        }
         let include_dir = $header_dir | path join include
         let ast = read-clang-ast $include_dir
-        let raw_defs = discover-defines $include_dir
+        let raw_defs = discover-defines $include_dir $cfg.abi.syntax_defines
         let eval_defs = evaluate-defines-wasm32 $raw_defs.values $include_dir $scratch
         let defines = $raw_defs.values | each {|d|
             $d | insert value ($eval_defs | get $d.name)
         }
         let enums = $manifest.types | transpose name layout | where layout.kind == 'enum' | get name
         let bound = bind-functions ($sigs | first) $ast.functions $enums
-        let source = $"($upstream)/tree/vt-($manifest.library_version)/include"
+        let source = $"($cfg.upstream.repository)/tree/($cfg.upstream.tag)/include"
 
-        let modules = render-modules $source $manifest $ast.type_docs $defines $raw_defs.macros $bound
+        let modules = render-modules $source $manifest $cfg.builds $ast.type_docs $defines $raw_defs.macros $bound
         let dts = render-wasm-dts $bound
-        let outputs = $modules ++ [
-            {path: 'wasm/ghostty-vt.wasm.d.mts', text: $dts}
-            {path: 'wasm/ghostty-vt-small.wasm.d.mts', text: $dts}
-        ]
+        let outputs = $modules ++ ($cfg.builds | each {|b| {path: $b.dts, text: $dts} })
 
         let written = $outputs | each {|out|
             let target = if $check { $scratch | path join $out.path } else { $root | path join $out.path }

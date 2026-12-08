@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { CryptoHasher } from 'bun';
-import { GHOSTTY_VT_SHA256, GHOSTTY_VT_SMALL_SHA256 } from '@/abi';
+import { GHOSTTY_VT_SHA256, GHOSTTY_VT_SMALL_SHA256 } from '@/generated/abi';
 import {
 	GHOSTTY_MODE_INSERT,
 	GHOSTTY_MODE_ORIGIN,

@@ -61,13 +61,21 @@ def header-banner [version: string, source: string]: nothing -> string {
     $"// ($generated_by) from libghostty-vt ($version) \(($source)\). Do not edit."
 }
 
-def render-abi-file [banner: string, abi: record]: nothing -> string {
+def render-abi-file [banner: string, abi: record, builds: list<record>]: nothing -> string {
+    let digests = $builds | each {|b|
+        [
+            $"/** SHA-256 digest of the `($b.name)` build \(`($b.path)`\). */"
+            $"export const ($b.sha256_const) = ($b.sha256 | to json --raw);"
+        ] | str join "\n"
+    } | str join "\n\n"
     [
         $banner
         "import type { GhosttyAbi } from '@/layout';"
         ''
         '/** The ABI the module was built for, as `ghostty_type_json()` reports it. */'
         $"export const GHOSTTY_VT_ABI: GhosttyAbi = ($abi | to json --raw) as const;"
+        ''
+        $digests
         ''
     ] | str join "\n"
 }
@@ -245,6 +253,7 @@ def render-functions-file [banner: string, bound: list<record>, enums: list<stri
 export def render-modules [
     source: string
     manifest: record
+    builds: list<record>
     type_docs: record
     defines: list<record>
     macros: list<record>
@@ -253,7 +262,7 @@ export def render-modules [
     let banner = header-banner $manifest.library_version $source
     let enums = $manifest.types | transpose name layout | where layout.kind == 'enum' | get name
     [
-        {path: 'src/generated/abi.ts', text: (render-abi-file $banner $manifest.abi)}
+        {path: 'src/generated/abi.ts', text: (render-abi-file $banner $manifest.abi $builds)}
         {path: 'src/generated/enums.ts', text: (render-enums-file $banner $manifest $type_docs)}
         {path: 'src/generated/layouts.ts', text: (render-layouts-file $banner $manifest $type_docs)}
         {path: 'src/generated/defines.ts', text: (render-defines-file $banner $defines $macros)}
