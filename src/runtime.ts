@@ -122,12 +122,25 @@ async function readLocalFileUrl(url: URL): Promise<ArrayBuffer> {
 	return await resp.arrayBuffer();
 }
 
+function cwdBaseUrl(cwd: string): string {
+	const normalized = cwd.replaceAll('\\', '/');
+	const encoded = normalized
+		.split('/')
+		.map((segment, index) =>
+			index === 0 && /^[A-Za-z]:$/.test(segment) ? segment : encodeURIComponent(segment),
+		)
+		.join('/');
+	const prefix = encoded.startsWith('/') ? 'file://' : 'file:///';
+	const suffix = encoded.endsWith('/') ? '' : '/';
+	return `${prefix}${encoded}${suffix}`;
+}
+
 function resolveStringSource(source: string): URL {
 	if (typeof location !== 'undefined' && typeof location.href === 'string') {
 		return new URL(source, location.href);
 	}
 	if (typeof process !== 'undefined' && typeof process.cwd === 'function') {
-		return new URL(source, `file://${encodeURI(process.cwd())}/`);
+		return new URL(source, cwdBaseUrl(process.cwd()));
 	}
 	return new URL(source);
 }
