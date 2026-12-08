@@ -32,7 +32,7 @@ import {
 	GhosttySelection,
 	GhosttyTerminalSelectWordOptions,
 } from '@/generated/layouts';
-import { allocOpaqueHandle, loadGhosttyVt, parseHexRgb, smallWasmUrl, wasmUrl } from '@/loader';
+import { loadGhosttyVt } from '@/loader';
 import {
 	ghosttyColorPaletteMaskIsSet,
 	ghosttyColorPaletteMaskSet,
@@ -42,6 +42,9 @@ import {
 	ghosttyVtVersionAtLeast,
 } from '@/macros';
 import { ghosttyModeAnsi, ghosttyModeNew, ghosttyModeValue } from '@/modes';
+import { allocOpaqueHandle, instantiateGhosttyVt, parseHexRgb } from '@/runtime';
+import { smallWasmUrl } from '@/small-wasm-url';
+import { wasmUrl } from '@/wasm-url';
 
 describe('@victor-software-house/ghostty-wasm', () => {
 	test('bundled full and small wasm match verified SHA-256 digests', async () => {
@@ -332,5 +335,13 @@ describe('@victor-software-house/ghostty-wasm', () => {
 	test('parseHexRgb parses 6-digit hex and falls back safely', () => {
 		expect(parseHexRgb('#ff8040')).toEqual({ r: 255, g: 128, b: 64 });
 		expect(parseHexRgb('invalid')).toEqual({ r: 13, g: 17, b: 23 });
+	});
+
+	test('instantiateGhosttyVt loads an explicit small wasm source without referencing wasmUrl', async () => {
+		const api = await instantiateGhosttyVt(smallWasmUrl);
+		expect(api.ghostty_type_json()).toBeGreaterThan(0);
+		const runtimeSource = await Bun.file(new URL('../src/runtime.ts', import.meta.url)).text();
+		expect(runtimeSource).not.toContain('../wasm/');
+		expect(runtimeSource).not.toContain('import.meta.url');
 	});
 });
