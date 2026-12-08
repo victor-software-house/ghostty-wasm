@@ -2,9 +2,7 @@ import type { UserConfig } from 'tsdown';
 import { defineConfig } from 'tsdown';
 
 const config: UserConfig = defineConfig({
-	entry: {
-		index: 'src/index.ts',
-	},
+	entry: ['src/index.ts', 'src/bindings.ts', 'src/small.ts', 'src/full.ts'],
 	format: ['esm'],
 	dts: { oxc: {} },
 	sourcemap: true,

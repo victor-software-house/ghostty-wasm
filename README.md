@@ -11,24 +11,21 @@ bun add @victor-software-house/ghostty-wasm
 ## Usage
 
 ```ts
-import {
-  instantiateGhosttyVt,
-  loadGhosttyVt,
-  smallWasmUrl,
-} from "@victor-software-house/ghostty-wasm";
+import { loadGhosttyVt } from "@victor-software-house/ghostty-wasm/full";
+import { loadGhosttyVtSmall } from "@victor-software-house/ghostty-wasm/small";
 
-// Default: full ReleaseFast build (recommended for runtime speed).
+// Full ReleaseFast build (emits only ghostty-vt.wasm).
 const api = await loadGhosttyVt();
 
-// Opt-in: size-optimized ReleaseSmall build without bundling the full binary.
-const smallApi = await instantiateGhosttyVt(smallWasmUrl);
+// Small ReleaseSmall build (emits only ghostty-vt-small.wasm).
+const smallApi = await loadGhosttyVtSmall();
 ```
 
-For Vite or other bundlers that copy `.wasm` assets explicitly:
+For Vite or other bundlers that copy `.wasm` assets with `?url` (emits no extra `.wasm` file):
 
 ```ts
 import ghosttySmallUrl from "@victor-software-house/ghostty-wasm/ghostty-vt-small.wasm?url";
-import { instantiateGhosttyVt } from "@victor-software-house/ghostty-wasm";
+import { instantiateGhosttyVt } from "@victor-software-house/ghostty-wasm/abi";
 
 const api = await instantiateGhosttyVt(ghosttySmallUrl);
 ```

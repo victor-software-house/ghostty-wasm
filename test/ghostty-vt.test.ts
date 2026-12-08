@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { CryptoHasher } from 'bun';
+import { loadGhosttyVt } from '@/full';
 import { GHOSTTY_VT_SHA256, GHOSTTY_VT_SMALL_SHA256 } from '@/generated/abi';
 import {
 	GHOSTTY_MODE_INSERT,
@@ -32,7 +33,6 @@ import {
 	GhosttySelection,
 	GhosttyTerminalSelectWordOptions,
 } from '@/generated/layouts';
-import { loadGhosttyVt } from '@/loader';
 import {
 	ghosttyColorPaletteMaskIsSet,
 	ghosttyColorPaletteMaskSet,
@@ -43,7 +43,7 @@ import {
 } from '@/macros';
 import { ghosttyModeAnsi, ghosttyModeNew, ghosttyModeValue } from '@/modes';
 import { allocOpaqueHandle, instantiateGhosttyVt, parseHexRgb } from '@/runtime';
-import { smallWasmUrl } from '@/small-wasm-url';
+import { loadGhosttyVtSmall, smallWasmUrl } from '@/small';
 import { wasmUrl } from '@/wasm-url';
 
 describe('@victor-software-house/ghostty-wasm', () => {
@@ -345,5 +345,20 @@ describe('@victor-software-house/ghostty-wasm', () => {
 		const runtimeSource = await Bun.file(new URL('../src/runtime.ts', import.meta.url)).text();
 		expect(runtimeSource).not.toContain('../wasm/');
 		expect(runtimeSource).not.toContain('import.meta.url');
+	});
+
+	test('subpath entries isolate full and small wasm URL references', async () => {
+		const smallApi = await loadGhosttyVtSmall();
+		expect(smallApi.ghostty_type_json()).toBeGreaterThan(0);
+
+		const bindingsSrc = await Bun.file(new URL('../src/bindings.ts', import.meta.url)).text();
+		const smallSrc = await Bun.file(new URL('../src/small.ts', import.meta.url)).text();
+		const fullSrc = await Bun.file(new URL('../src/full.ts', import.meta.url)).text();
+
+		expect(bindingsSrc).not.toContain('wasm-url');
+		expect(bindingsSrc).not.toContain('@/loader');
+		expect(smallSrc).not.toContain('@/wasm-url');
+		expect(smallSrc).not.toContain('@/loader');
+		expect(fullSrc).not.toContain('@/small-wasm-url');
 	});
 });
