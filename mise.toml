@@ -27,6 +27,11 @@ locked = true
 [tools]
 bun = "1.4.5"
 node = "26.13.1"
+# Declarative ABI generator tools (zig ships Clang 22 for wasm32 AST + C11 evaluation).
+nu = "0.117.0"
+zig = "0.17.1"
+"aqua:bytecodealliance/wasm-tools" = "1.264.0"
+"aqua:sourcemeta/jsonschema" = "17.3.3"
 # Direct packslip pin for ver (v0.10.0-rc.7), loaded lazily when
 # release:check or the release workflow invokes ver.
 "packslip:victor-software-house/verctl" = { version = "0.10.0-rc.7", lazy = true, lazy_bins = [
@@ -47,6 +52,7 @@ run = "bun install --frozen-lockfile"
 [tasks.verify]
 description = "Every check CI runs: format, lint, types, dependencies, tests, package, repository"
 depends = [
+  "abi:check",
   "format:check",
   "lint",
   "typecheck",

@@ -1,5 +1,7 @@
 import type { LibGhosttyVtExports, RgbColor } from '@/abi';
-import { GHOSTTY_SUCCESS } from '@/abi';
+import { GhosttyResult } from '@/generated/enums';
+import type { GhosttyVtFunctions } from '@/generated/functions';
+import { bindGhosttyVtFunctions } from '@/generated/functions';
 
 /** URL pointing to the default `ReleaseFast` `ghostty-vt.wasm` binary relative to this module. */
 export const wasmUrl: URL = new URL('../wasm/ghostty-vt.wasm', import.meta.url);
@@ -32,6 +34,14 @@ function isWasmMemory(value: unknown): value is WebAssembly.Memory {
 	);
 }
 
+function isWasmTable(value: unknown): value is WebAssembly.Table {
+	return objectTag(value) === '[object WebAssembly.Table]';
+}
+
+function isWasmGlobal(value: unknown): value is WebAssembly.Global {
+	return objectTag(value) === '[object WebAssembly.Global]';
+}
+
 function isWasmModule(value: WasmSource): value is WebAssembly.Module {
 	return objectTag(value) === '[object WebAssembly.Module]';
 }
@@ -59,55 +69,35 @@ function isUrl(value: WasmSource): value is URL {
 	);
 }
 
-function isWasmFn(value: unknown): value is (...args: ReadonlyArray<number>) => number {
-	return typeof value === 'function';
+/** Whether `value` is a function that takes `arity` parameters. */
+function isWasmFunction<F>(value: unknown, arity: number): value is F {
+	return typeof value === 'function' && value.length === arity;
 }
 
+/** Checks each export and its parameter count, then returns the typed exports. */
 export function extractGhosttyVtExports(raw: WebAssembly.Exports): LibGhosttyVtExports {
 	const memory = raw['memory'];
 	if (!isWasmMemory(memory)) {
 		throw new Error('ghostty-vt.wasm missing memory export');
 	}
-	const req = (name: string): ((...args: ReadonlyArray<number>) => number) => {
-		const fn = raw[name];
-		if (!isWasmFn(fn)) {
-			throw new Error(`ghostty-vt.wasm missing export ${name}`);
-		}
-		return fn;
-	};
-	return {
-		memory,
-		ghostty_wasm_alloc: req('ghostty_wasm_alloc'),
-		ghostty_wasm_free: req('ghostty_wasm_free'),
-		ghostty_wasm_alloc_opaque: req('ghostty_wasm_alloc_opaque'),
-		ghostty_wasm_free_opaque: req('ghostty_wasm_free_opaque'),
-		ghostty_wasm_take_opaque: req('ghostty_wasm_take_opaque'),
-		ghostty_terminal_new: req('ghostty_terminal_new'),
-		ghostty_terminal_free: req('ghostty_terminal_free'),
-		ghostty_terminal_reset: req('ghostty_terminal_reset'),
-		ghostty_terminal_resize: req('ghostty_terminal_resize'),
-		ghostty_terminal_vt_write: req('ghostty_terminal_vt_write'),
-		ghostty_terminal_set: req('ghostty_terminal_set'),
-		ghostty_terminal_get: req('ghostty_terminal_get'),
-		ghostty_terminal_scroll_viewport: req('ghostty_terminal_scroll_viewport'),
-		ghostty_render_state_new: req('ghostty_render_state_new'),
-		ghostty_render_state_free: req('ghostty_render_state_free'),
-		ghostty_render_state_update: req('ghostty_render_state_update'),
-		ghostty_render_state_clean: req('ghostty_render_state_clean'),
-		ghostty_render_state_get: req('ghostty_render_state_get'),
-		ghostty_render_state_row_iterator_new: req('ghostty_render_state_row_iterator_new'),
-		ghostty_render_state_row_iterator_free: req('ghostty_render_state_row_iterator_free'),
-		ghostty_render_state_row_iterator_next: req('ghostty_render_state_row_iterator_next'),
-		ghostty_render_state_row_iterator_next_dirty: req(
-			'ghostty_render_state_row_iterator_next_dirty',
-		),
-		ghostty_render_state_row_get: req('ghostty_render_state_row_get'),
-		ghostty_render_state_row_cells_new: req('ghostty_render_state_row_cells_new'),
-		ghostty_render_state_row_cells_free: req('ghostty_render_state_row_cells_free'),
-		ghostty_render_state_row_cells_next: req('ghostty_render_state_row_cells_next'),
-		ghostty_render_state_row_cells_get: req('ghostty_render_state_row_cells_get'),
-		ghostty_cell_get: req('ghostty_cell_get'),
-	};
+	const table = raw['__indirect_function_table'];
+	if (!isWasmTable(table)) {
+		throw new Error('ghostty-vt.wasm missing __indirect_function_table export');
+	}
+	const stackPointer = raw['__stack_pointer'];
+	if (!isWasmGlobal(stackPointer)) {
+		throw new Error('ghostty-vt.wasm missing __stack_pointer export');
+	}
+	const functions = bindGhosttyVtFunctions(
+		<K extends keyof GhosttyVtFunctions>(name: K, arity: number) => {
+			const fn = raw[name];
+			if (!isWasmFunction<GhosttyVtFunctions[K]>(fn, arity)) {
+				throw new Error(`ghostty-vt.wasm missing export ${name} with ${String(arity)} parameters`);
+			}
+			return fn;
+		},
+	);
+	return { ...functions, memory, __stack_pointer: stackPointer, __indirect_function_table: table };
 }
 
 async function instantiateResponse(
@@ -193,7 +183,7 @@ export function allocOpaqueHandle(
 	const rc = init(slot);
 	const handle = api.ghostty_wasm_take_opaque(slot);
 	api.ghostty_wasm_free_opaque(slot);
-	if (rc !== GHOSTTY_SUCCESS || handle === 0) {
+	if (rc !== GhosttyResult.SUCCESS || handle === 0) {
 		throw new Error(`libghostty-vt handle allocation failed (rc=${String(rc)})`);
 	}
 	return handle;
