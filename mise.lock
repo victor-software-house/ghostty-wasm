@@ -2,6 +2,40 @@
 
 lockfile_version = 5
 
+[[tools."aqua:bytecodealliance/wasm-tools"]]
+version = "1.264.0"
+backend = "aqua:bytecodealliance/wasm-tools"
+specifiers = ["1.264.0"]
+
+[tools."aqua:bytecodealliance/wasm-tools"."platforms.linux-x64"]
+checksum = "sha256:cd8f0476b2cf39b5ea938b1617cfd26b288323049ba623db111b49da718fd4a1"
+url = "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.264.0/wasm-tools-1.264.0-x86_64-linux.tar.gz"
+url_api = "https://api.github.com/repos/bytecodealliance/wasm-tools/releases/assets/823973448"
+provenance = "github-attestations"
+
+[tools."aqua:bytecodealliance/wasm-tools"."platforms.macos-arm64"]
+checksum = "sha256:d62e818727b3ee2d7c90835ab8cf6f0c5aea3eb14e02ea883dc8332b8ee6a3f1"
+url = "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.264.0/wasm-tools-1.264.0-aarch64-macos.tar.gz"
+url_api = "https://api.github.com/repos/bytecodealliance/wasm-tools/releases/assets/823973362"
+provenance = "github-attestations"
+
+[[tools."aqua:sourcemeta/jsonschema"]]
+version = "17.3.3"
+backend = "aqua:sourcemeta/jsonschema"
+specifiers = ["17.3.3"]
+
+[tools."aqua:sourcemeta/jsonschema"."platforms.linux-x64"]
+checksum = "sha256:2b2f91d5b429ee8f440d11c0413a24d6acc1406d209989fb618e39f4ff1157ed"
+checksum_source = "mise-versions"
+url = "https://github.com/sourcemeta/jsonschema/releases/download/v17.3.3/jsonschema-17.3.3-linux-x86_64.zip"
+url_api = "https://api.github.com/repos/sourcemeta/jsonschema/releases/assets/721917890"
+
+[tools."aqua:sourcemeta/jsonschema"."platforms.macos-arm64"]
+checksum = "sha256:bfe9d3ed08e0c9f779a9ac1e6c88f045ecac7adb20710338e28856d850e268b4"
+checksum_source = "mise-versions"
+url = "https://github.com/sourcemeta/jsonschema/releases/download/v17.3.3/jsonschema-17.3.3-darwin-arm64.zip"
+url_api = "https://api.github.com/repos/sourcemeta/jsonschema/releases/assets/721917860"
+
 [[tools.bun]]
 version = "1.4.5"
 backend = "core:bun"
@@ -45,6 +79,23 @@ url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-linux-x64.tar.gz"
 checksum = "sha256:aec2514ea1ceb2ba52455e9ec65986f6749a06dd759e5db2a72e6889668c9735"
 url = "https://nodejs.org/dist/v26.13.1/node-v26.13.1-darwin-arm64.tar.gz"
 
+[[tools.nu]]
+version = "0.117.0"
+backend = "aqua:nushell/nushell"
+specifiers = ["0.117.0"]
+
+[tools.nu."platforms.linux-x64"]
+checksum = "sha256:33b907da92b0e80bd10fea9fa0e8a1624cabfebd89ee2568e365da3c492ffc68"
+checksum_source = "mise-versions"
+url = "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/729055920"
+
+[tools.nu."platforms.macos-arm64"]
+checksum = "sha256:1d0e642ef3bff22113a82749a0fa24a0126f4fea0db46a5909e56e94a4b57527"
+checksum_source = "mise-versions"
+url = "https://github.com/nushell/nushell/releases/download/0.117.0/nu-0.117.0-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/nushell/nushell/releases/assets/729066896"
+
 [[tools."packslip:victor-software-house/verctl"]]
 version = "0.10.0-rc.7"
 backend = "packslip:victor-software-house/verctl"
@@ -61,3 +112,18 @@ checksum = "sha256:030bfe1b1a632661e11023df0e99b72e594a7ddd48509e29d72cb5ae58180
 url = "https://github.com/victor-software-house/verctl/releases/download/v0.10.0-rc.7/ver_0.10.0-rc.7_macos_arm64.tar.gz"
 signer = "sigstore-oidc:https://github.com/victor-software-house/verctl/.github/workflows/release.yml"
 repository_ids = { repository = "1336420517" }
+
+[[tools.zig]]
+version = "0.17.1"
+backend = "core:zig"
+specifiers = ["0.17.1"]
+
+[tools.zig."platforms.linux-x64"]
+checksum = "sha256:3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a"
+url = "https://ziglang.org/download/0.17.1/zig-x86_64-linux-0.17.1.tar.xz"
+provenance = "minisign"
+
+[tools.zig."platforms.macos-arm64"]
+checksum = "sha256:75f1bc7a1e9852f17ec9a0c1895f767c4ec56d46bc8a834920eece1d0359dd8d"
+url = "https://ziglang.org/download/0.17.1/zig-aarch64-macos-0.17.1.tar.xz"
+provenance = "minisign"

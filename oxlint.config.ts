@@ -5,7 +5,7 @@ import { defineConfig } from 'oxlint';
 const config: OxlintConfig = defineConfig({
 	extends: [cloudflare],
 	env: cloudflare.env,
-	ignorePatterns: ['dist/**'],
+	ignorePatterns: ['dist/**', '.cache/**'],
 	jsPlugins: [
 		{
 			name: '@limegrass/import-alias',

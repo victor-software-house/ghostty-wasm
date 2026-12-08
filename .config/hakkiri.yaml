@@ -17,3 +17,6 @@ files:
   "node_modules/**": {styles: []}
   # A tool writes CHANGELOG.md; nobody edits it by hand.
   "CHANGELOG.md": {styles: []}
+  # Generated bindings keep Ghostty's own docs.
+  "src/generated/**": {styles: []}
+  "wasm/*.d.mts": {styles: []}
