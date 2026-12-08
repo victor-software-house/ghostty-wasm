@@ -340,6 +340,8 @@ describe('@victor-software-house/ghostty-wasm', () => {
 	test('instantiateGhosttyVt loads an explicit small wasm source without referencing wasmUrl', async () => {
 		const api = await instantiateGhosttyVt(smallWasmUrl);
 		expect(api.ghostty_type_json()).toBeGreaterThan(0);
+		const fromRelativePath = await instantiateGhosttyVt('wasm/ghostty-vt-small.wasm');
+		expect(fromRelativePath.ghostty_type_json()).toBeGreaterThan(0);
 		const runtimeSource = await Bun.file(new URL('../src/runtime.ts', import.meta.url)).text();
 		expect(runtimeSource).not.toContain('../wasm/');
 		expect(runtimeSource).not.toContain('import.meta.url');

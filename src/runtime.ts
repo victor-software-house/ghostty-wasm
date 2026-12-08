@@ -122,6 +122,16 @@ async function readLocalFileUrl(url: URL): Promise<ArrayBuffer> {
 	return await resp.arrayBuffer();
 }
 
+function resolveStringSource(source: string): URL {
+	if (typeof location !== 'undefined' && typeof location.href === 'string') {
+		return new URL(source, location.href);
+	}
+	if (typeof process !== 'undefined' && typeof process.cwd === 'function') {
+		return new URL(source, `file://${encodeURI(process.cwd())}/`);
+	}
+	return new URL(source);
+}
+
 /**
  * Load `libghostty-vt` from a URL, `Response`, bytes, or `WebAssembly.Module`.
  * Does not reference either bundled wasm URL.
@@ -135,22 +145,14 @@ export async function instantiateGhosttyVt(
 			log: options?.log ?? (() => undefined),
 		},
 	};
-	if (typeof source === 'string') {
-		if (source.startsWith('file:')) {
-			const bytes = await readLocalFileUrl(new URL(source));
+	if (typeof source === 'string' || isUrl(source)) {
+		const url = typeof source === 'string' ? resolveStringSource(source) : source;
+		if (url.protocol === 'file:') {
+			const bytes = await readLocalFileUrl(url);
 			const result = await WebAssembly.instantiate(bytes, imports);
 			return extractGhosttyVtExports(result.instance.exports);
 		}
-		const result = await instantiateResponse(await fetch(source), imports);
-		return extractGhosttyVtExports(result.instance.exports);
-	}
-	if (isUrl(source)) {
-		if (source.protocol === 'file:') {
-			const bytes = await readLocalFileUrl(source);
-			const result = await WebAssembly.instantiate(bytes, imports);
-			return extractGhosttyVtExports(result.instance.exports);
-		}
-		const result = await instantiateResponse(await fetch(source), imports);
+		const result = await instantiateResponse(await fetch(url), imports);
 		return extractGhosttyVtExports(result.instance.exports);
 	}
 	if (isResponse(source)) {
