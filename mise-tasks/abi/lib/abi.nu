@@ -15,7 +15,7 @@ use emit.nu [render-modules, render-wasm-dts]
 
 const root = path self ../../..
 const upstream = 'https://github.com/ghostty-org/ghostty'
-const upstream_commit = '573c4a21e02311ae87844af26b6a7a179f82858e'
+const pinned_commits = {'vt-1.0.2': '573c4a21e02311ae87844af26b6a7a179f82858e'}
 const cache_root = path self ../../../.cache/libghostty-vt
 const builds = [wasm/ghostty-vt.wasm wasm/ghostty-vt-small.wasm]
 const syntax_defines = [GHOSTTY_API GHOSTTY_DEPRECATED GHOSTTY_ENUM_TYPED]
@@ -56,6 +56,10 @@ def read-manifest [wasm: path, schema_path: path, scratch: path]: nothing -> rec
 
 # Fetch (or reuse cached) pinned upstream headers and types.schema.json for `tag`.
 def ensure-headers [tag: string, --force]: nothing -> path {
+    let expected = $pinned_commits | get --optional $tag
+    if $expected == null {
+        error make {msg: $"upstream tag ($tag) has no pinned commit in pinned_commits"}
+    }
     let dest = $cache_root | path join $tag
     let ready = ($dest | path join types.schema.json | path exists) and ($dest | path join include ghostty vt.h | path exists)
     if $ready and (not $force) {
@@ -66,8 +70,8 @@ def ensure-headers [tag: string, --force]: nothing -> path {
         let clone = $scratch | path join ghostty
         ^git -c advice.detachedHead=false clone --quiet --depth 1 --filter=blob:none --sparse --branch $tag $upstream $clone
         let rev = ^git -C $clone rev-parse HEAD | str trim
-        if $tag == 'vt-1.0.2' and $rev != $upstream_commit {
-            error make {msg: $"upstream tag ($tag) resolved to ($rev), expected ($upstream_commit)"}
+        if $rev != $expected {
+            error make {msg: $"upstream tag ($tag) resolved to ($rev), expected ($expected)"}
         }
         ^git -C $clone sparse-checkout set --no-cone /include/ghostty/ /src/terminal/c/types.schema.json
         rm --recursive --force $dest
