@@ -10,6 +10,16 @@ def parse-semver [version: string]: nothing -> list<int> {
     $version | split row '.' | each {|part| $part | into int }
 }
 
+def compare-semver [a: list<int>, b: list<int>]: nothing -> int {
+    for i in 0..2 {
+        let av = $a | get $i
+        let bv = $b | get $i
+        if $av < $bv { return (-1) }
+        if $av > $bv { return 1 }
+    }
+    0
+}
+
 # List stable upstream tags matching `tag_prefix` + `X.Y.Z`, returning newest first.
 def fetch-upstream-tags [cfg: record]: nothing -> table {
     let prefix = $cfg.upstream.tag_prefix
@@ -80,9 +90,12 @@ def update-config [cfg: record, target: record, hashes: record] {
     ^tombi format $config_path
 }
 
-def update-doc-urls [file: path, old_ver: string, new_ver: string, old_builds: list, new_hashes: record] {
+def update-doc-urls [file: path, tag_prefix: string, old_ver: string, new_ver: string, old_builds: list, new_hashes: record] {
     mut text = open --raw $file
-    $text = ($text | str replace --all $old_ver $new_ver)
+    $text = ($text
+        | str replace --all $"($tag_prefix)($old_ver)" $"($tag_prefix)($new_ver)"
+        | str replace --all $"libghostty-vt/($old_ver)/" $"libghostty-vt/($new_ver)/"
+        | str replace --all $"ghostty-vt-($old_ver)" $"ghostty-vt-($new_ver)")
     for build in $old_builds {
         let next_hash = $new_hashes | get $build.name
         $text = ($text | str replace --all $build.sha256 $next_hash)
@@ -127,7 +140,16 @@ export def bump [--version: string = '', --dry-run] {
         $matched | first
     }
 
-    if $target.version == $cfg.upstream.version and $target.commit == $cfg.upstream.commit {
+    let cur = parse-semver $cfg.upstream.version
+    let tgt = [$target.major $target.minor $target.patch]
+    let cmp = compare-semver $tgt $cur
+    if $cmp < 0 {
+        error make {msg: $"refusing to downgrade libghostty-vt ($cfg.upstream.version) -> ($target.version)"}
+    }
+    if $cmp == 0 {
+        if $target.commit != $cfg.upstream.commit {
+            error make {msg: $"upstream tag ($target.tag) moved from ($cfg.upstream.commit) to ($target.commit); refusing silent retag"}
+        }
         print $"✔ up to date at libghostty-vt ($cfg.upstream.version) \(($cfg.upstream.tag)@($cfg.upstream.commit | str substring 0..11)\)"
         write-github-output {updated: 'false', version: $cfg.upstream.version, tag: $cfg.upstream.tag}
         return
@@ -178,8 +200,8 @@ export def bump [--version: string = '', --dry-run] {
 
         let old_ver = $cfg.upstream.version
         update-config $cfg $target $new_hashes
-        update-doc-urls ($root | path join README.md) $old_ver $target.version $cfg.builds $new_hashes
-        update-doc-urls ($root | path join THIRD-PARTY-NOTICES.md) $old_ver $target.version $cfg.builds $new_hashes
+        update-doc-urls ($root | path join README.md) $cfg.upstream.tag_prefix $old_ver $target.version $cfg.builds $new_hashes
+        update-doc-urls ($root | path join THIRD-PARTY-NOTICES.md) $cfg.upstream.tag_prefix $old_ver $target.version $cfg.builds $new_hashes
 
         refresh
         write
