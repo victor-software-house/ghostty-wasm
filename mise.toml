@@ -25,14 +25,14 @@ disable_spec_from_run_scripts = true
 locked = true
 
 [tools]
-bun = "1.4.5"
-node = "26.13.1"
+bun = "1.5.0"
+node = "26.15.1"
 # Declarative ABI generator tools (zig ships Clang 22 for wasm32 AST + C11 evaluation).
-nu = "0.117.0"
+nu = "0.118.0"
 zig = "0.17.1"
 "aqua:bytecodealliance/wasm-tools" = "1.264.0"
 "aqua:jedisct1/minisign" = "0.12"
-"aqua:sourcemeta/jsonschema" = "17.3.3"
+"aqua:sourcemeta/jsonschema" = "17.3.4"
 # Direct packslip pin for ver (v0.10.0-rc.10), loaded lazily when
 # release:check or the release workflow invokes ver.
 "packslip:victor-software-house/verctl" = { version = "0.10.0-rc.10", lazy = true, lazy_bins = [
